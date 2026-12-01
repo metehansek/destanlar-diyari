@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destanlar Diyarı | Türk Mitolojisi ve Tarihi Macerası</title>
+  <meta name="description" content="Türk mitolojisini, destanlarını ve tarihini interaktif hikayeler, oyunlar ve yarışmalarla keşfet." />
+
+  <!-- Tailwind (CDN: prototip için ideal, yayına çıkarken derlenmiş sürüme geçilir) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Rubik', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            gece: '#0b0d1a',
+            gece2: '#12162b',
+            kok: '#1a1f3d',
+            gokmavi: '#38bdf8',
+            ates: '#ff6b35',
+            altin: '#fbbf24',
+            bozkurt: '#a78bfa',
+            yesil: '#34d399',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg-gece text-slate-200 font-body antialiased overflow-x-hidden">
+
+  <!-- Yıldızlı arka plan -->
+  <canvas id="yildizlar" class="fixed inset-0 -z-10 pointer-events-none"></canvas>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-gece/70 border-b border-white/10">
+    <nav class="max-w-7xl mx-auto flex items-center justify-between px-5 py-3">
+      <a href="index.html" class="flex items-center gap-2 font-display font-extrabold text-xl">
+        <span class="text-2xl">🐺</span>
+        <span class="bg-gradient-to-r from-altin via-ates to-bozkurt bg-clip-text text-transparent">Destanlar Diyarı</span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-7 font-semibold text-sm">
+        <li><a href="#destanlar" class="hover:text-altin transition">Destanlar</a></li>
+        <li><a href="#oyunlar" class="hover:text-altin transition">Oyunlar</a></li>
+        <li><a href="#studyo" class="hover:text-altin transition">Kahraman Stüdyosu</a></li>
+        <li><a href="#atolye" class="hover:text-altin transition">Atölye</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1 text-sm">
+          <span>⭐</span><span id="xpSayac" class="font-bold text-altin">0</span><span class="text-slate-400">XP</span>
+        </div>
+        <a href="#destanlar" class="hidden sm:inline-block btn-ates">Maceraya Başla</a>
+        <button id="menuBtn" class="md:hidden text-2xl" aria-label="Menüyü aç">☰</button>
+      </div>
+    </nav>
+
+    <!-- Mobil menü -->
+    <div id="mobilMenu" class="hidden md:hidden px-5 pb-4 space-y-3 font-semibold">
+      <a href="#destanlar" class="block">📜 Destanlar</a>
+      <a href="#oyunlar" class="block">🎮 Oyunlar</a>
+      <a href="#studyo" class="block">🛡️ Kahraman Stüdyosu</a>
+      <a href="#atolye" class="block">🎨 Atölye</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="relative min-h-screen flex items-center pt-24 pb-16 px-5">
+      <div class="glow glow-mor"></div>
+      <div class="glow glow-ates"></div>
+
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative">
+        <div class="reveal">
+          <span class="inline-block mb-4 px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-bozkurt/15 text-bozkurt border border-bozkurt/30">
+            Bozkırın sesi seni çağırıyor
+          </span>
+          <h1 class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl leading-tight">
+            Destanın <br />
+            <span class="bg-gradient-to-r from-gokmavi via-bozkurt to-ates bg-clip-text text-transparent">kahramanı sen ol!</span>
+          </h1>
+          <p class="mt-6 text-lg text-slate-300 max-w-xl">
+            Ergenekon'dan çıkış yolunu sen seç, Mete Han'ın okçularını sen yönet, Bozkurt'un peşinden git.
+            Türk mitolojisi ve tarihi; oyunlar, kararlar ve rozetlerle seni bekliyor.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#destanlar" class="btn-ates text-lg px-8 py-3">⚔️ Hikayeye Gir</a>
+            <a href="#oyunlar" class="btn-cerceve text-lg px-8 py-3">🎮 Oyunları Dene</a>
+          </div>
+
+          <dl class="mt-12 grid grid-cols-3 gap-4 max-w-md text-center">
+            <div class="stat"><dt class="text-xs text-slate-400">Destan</dt><dd class="font-display text-2xl font-extrabold text-altin">12+</dd></div>
+            <div class="stat"><dt class="text-xs text-slate-400">Mini Oyun</dt><dd class="font-display text-2xl font-extrabold text-gokmavi">6</dd></div>
+            <div class="stat"><dt class="text-xs text-slate-400">Rozet</dt><dd class="font-display text-2xl font-extrabold text-yesil">30</dd></div>
+          </dl>
+        </div>
+
+        <!-- Hero görsel alanı (yerine illüstrasyon gelecek) -->
+        <div class="reveal relative flex justify-center">
+          <div class="relative w-72 h-72 sm:w-96 sm:h-96">
+            <div class="absolute inset-0 rounded-full bg-gradient-to-br from-bozkurt/40 via-ates/30 to-gokmavi/30 blur-2xl animate-pulse"></div>
+            <div class="relative w-full h-full rounded-full border border-white/15 bg-gece2/80 flex items-center justify-center text-[9rem] sm:text-[11rem] float">
+              🐺
+            </div>
+            <span class="absolute -top-2 right-4 text-4xl float-yavas">🏹</span>
+            <span class="absolute bottom-6 -left-4 text-4xl float-yavas" style="animation-delay:-2s">🔥</span>
+            <span class="absolute bottom-0 right-2 text-4xl float-yavas" style="animation-delay:-4s">🦅</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DESTANLAR + MİNİ İNTERAKTİF DEMO ============ -->
+    <section id="destanlar" class="py-24 px-5">
+      <div class="max-w-7xl mx-auto">
+        <header class="text-center max-w-2xl mx-auto reveal">
+          <h2 class="baslik">📜 İnteraktif Destanlar</h2>
+          <p class="mt-3 text-slate-400">Sadece okuma, karar ver! Her seçimin hikayeyi başka bir yöne götürür.</p>
+        </header>
+
+        <div class="mt-14 grid lg:grid-cols-5 gap-8">
+          <!-- Destan kartları -->
+          <div class="lg:col-span-2 space-y-4 reveal">
+            <article class="destan-kart" onclick="location.href='pages/hikaye.html?id=ergenekon'" role="link" tabindex="0">
+              <span class="text-4xl">⛰️</span>
+              <div><h3>Ergenekon</h3><p>Demir dağı eritip özgürlüğe çıkış.</p></div>
+              <span class="etiket bg-ates/20 text-ates">Açık</span>
+            </article>
+            <article class="destan-kart">
+              <span class="text-4xl">🐺</span>
+              <div><h3>Bozkurt Destanı</h3><p>Kutlu kurdun izinde bir yolculuk.</p></div>
+              <span class="etiket bg-bozkurt/20 text-bozkurt">Yakında</span>
+            </article>
+            <article class="destan-kart">
+              <span class="text-4xl">🏹</span>
+              <div><h3>Oğuz Kağan</h3><p>Dünyayı fetheden büyük kağan.</p></div>
+              <span class="etiket bg-bozkurt/20 text-bozkurt">Yakında</span>
+            </article>
+            <article class="destan-kart">
+              <span class="text-4xl">🌳</span>
+              <div><h3>Yaratılış Destanı</h3><p>Kayra Han ve Ak Ana'nın hikayesi.</p></div>
+              <span class="etiket bg-bozkurt/20 text-bozkurt">Yakında</span>
+            </article>
+          </div>
+
+          <!-- Mini hikaye oynatıcı (demo) -->
+          <div class="lg:col-span-3 reveal">
+            <div id="hikayeKutu" class="hikaye-kutu">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+                <span>🔥 Ergenekon · Deneme Bölümü</span>
+                <button id="hikayeSifirla" class="hover:text-altin">↺ Baştan</button>
+              </div>
+              <p id="hikayeMetin" class="text-lg leading-relaxed min-h-[7rem]"></p>
+              <div id="hikayeSecenekler" class="mt-6 grid gap-3"></div>
+              <a href="pages/hikaye.html?id=ergenekon" class="inline-block mt-6 text-sm font-bold text-altin hover:underline">Tam hikayeyi oyna →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OYUNLAR ============ -->
+    <section id="oyunlar" class="py-24 px-5 bg-gradient-to-b from-transparent via-gece2/60 to-transparent">
+      <div class="max-w-7xl mx-auto">
+        <header class="text-center max-w-2xl mx-auto reveal">
+          <h2 class="baslik">🎮 Oyunlar ve Testler</h2>
+          <p class="mt-3 text-slate-400">Refleksini, stratejini ve bilgini sına. Puan topla, rozet kazan!</p>
+        </header>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+          <article class="oyun-kart reveal" style="--renk:#ff6b35">
+            <div class="oyun-ikon">🏹</div>
+            <h3>Mete Han'ın Okçuları</h3>
+            <p>Hedefleri vur, ordunu disiplinle yönet. Refleks ve ritim oyunu.</p>
+            <a href="pages/oyunlar.html" class="oyun-btn">Oyna →</a>
+          </article>
+          <article class="oyun-kart reveal" style="--renk:#38bdf8">
+            <div class="oyun-ikon">⚔️</div>
+            <h3>Malazgirt Taktiği</h3>
+            <p>1071'de orduyu doğru konumlandır. Sıra tabanlı strateji.</p>
+            <a href="pages/oyunlar.html" class="oyun-btn">Oyna →</a>
+          </article>
+          <article class="oyun-kart reveal" style="--renk:#fbbf24">
+            <div class="oyun-ikon">🧠</div>
+            <h3>Destan Avı</h3>
+            <p>Bilgi yarışması! Doğru bil, puan ve rozetleri topla.</p>
+            <a href="pages/oyunlar.html" class="oyun-btn">Yarışmaya Katıl →</a>
+          </article>
+        </div>
+
+        <!-- Rozet vitrini -->
+        <div class="mt-14 reveal">
+          <h3 class="text-center font-display font-bold text-lg mb-5 text-slate-300">Kazanabileceğin Rozetler</h3>
+          <div class="flex flex-wrap justify-center gap-4">
+            <span class="rozet">🥉 Çırak Alp</span>
+            <span class="rozet">🥈 Yiğit Okçu</span>
+            <span class="rozet">🥇 Kağan</span>
+            <span class="rozet">🐺 Bozkurt'un Dostu</span>
+            <span class="rozet">🔥 Ergenekon Kurtarıcısı</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KAHRAMAN STÜDYOSU ============ -->
+    <section id="studyo" class="py-24 px-5">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal order-2 lg:order-1">
+          <h2 class="baslik text-left">🛡️ Kahraman Stüdyosu</h2>
+          <p class="mt-4 text-slate-400">
+            Kendi karakterini yarat! Alp, şaman ya da hatun ol; kıyafetini, silahını ve yol arkadaşını seç.
+          </p>
+          <ul class="mt-6 grid grid-cols-3 gap-3 text-center text-sm font-semibold">
+            <li class="studyo-sec">⚔️ Alp</li>
+            <li class="studyo-sec">🔮 Şaman</li>
+            <li class="studyo-sec">👑 Hatun</li>
+          </ul>
+          <a href="pages/studyo.html" class="btn-ates mt-8 inline-block">Karakterini Yarat</a>
+        </div>
+        <div class="reveal order-1 lg:order-2 flex justify-center">
+          <div class="avatar-onizleme">
+            <div class="text-8xl float">🧙</div>
+            <p class="mt-3 font-display font-bold">Adsız Kahraman</p>
+            <p class="text-xs text-slate-400">Seviye 1 · Çırak</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ATÖLYE ============ -->
+    <section id="atolye" class="py-24 px-5 bg-gradient-to-b from-transparent via-gece2/60 to-transparent">
+      <div class="max-w-7xl mx-auto">
+        <header class="text-center max-w-2xl mx-auto reveal">
+          <h2 class="baslik">🎨 Topluluk Atölyesi</h2>
+          <p class="mt-3 text-slate-400">Çizimlerini ve mini hikayelerini paylaş, diğer kahramanların eserlerini keşfet.</p>
+        </header>
+
+        <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-ates/40 to-bozkurt/40">🏔️</div><figcaption>Demir Dağ <small>Elif, 11</small></figcaption></figure>
+          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-gokmavi/40 to-yesil/40">🐺</div><figcaption>Gri Kurt <small>Kerem, 13</small></figcaption></figure>
+          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-altin/40 to-ates/40">🦅</div><figcaption>Tuğrul Kuşu <small>Zeynep, 10</small></figcaption></figure>
+          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-bozkurt/40 to-gokmavi/40">🏹</div><figcaption>Son Ok <small>Arda, 14</small></figcaption></figure>
+        </div>
+
+        <p class="mt-8 text-center text-xs text-slate-500 reveal">
+          * Paylaşımlar yayımlanmadan önce moderatör onayından geçer. Çocukların güvenliği için kişisel bilgi paylaşımı yoktur.
+        </p>
+        <div class="mt-6 text-center reveal"><a href="pages/atolye.html" class="btn-cerceve">Atölyeye Git</a></div>
+      </div>
+    </section>
+
+    <!-- ============ ÇAĞRI ============ -->
+    <section class="py-24 px-5">
+      <div class="max-w-4xl mx-auto text-center rounded-3xl p-10 sm:p-14 border border-white/10 bg-gradient-to-br from-bozkurt/20 via-gece2 to-ates/20 reveal">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl">Bozkır seni bekliyor, genç kahraman!</h2>
+        <p class="mt-4 text-slate-300">İlk destanını oku, ilk rozetini kazan.</p>
+        <a href="#destanlar" class="btn-ates mt-8 inline-block text-lg px-10 py-3">🔥 Hemen Başla</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-white/10 py-10 px-5 text-center text-sm text-slate-500">
+    <p class="font-display font-bold text-slate-300">🐺 Destanlar Diyarı</p>
+    <p class="mt-2">Türk kültürünü yeni nesillerle buluşturan eğitici bir proje.</p>
+    <p class="mt-1">© 2026 Destanlar Diyarı</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

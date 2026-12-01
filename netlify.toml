@@ -1,0 +1,3 @@
+# Statik site: derleme adımı yok, kök dizin yayınlanır
+[build]
+  publish = "."

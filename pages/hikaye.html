@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hikaye | Destanlar Diyarı</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
+        colors: { gece: '#0b0d1a', gece2: '#12162b', gokmavi: '#38bdf8', ates: '#ff6b35', altin: '#fbbf24', bozkurt: '#a78bfa', yesil: '#34d399' },
+      } },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <style>
+    .stat-kutu { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 1rem; padding: .7rem .9rem; }
+    .bar { height: .55rem; margin-top: .45rem; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+    .bar-ic { height: 100%; border-radius: 999px; transition: width .7s cubic-bezier(.2,.8,.2,1); }
+    .fark { font-size: .75rem; margin-left: .2rem; }
+    .fark.art { color: #34d399; } .fark.eks { color: #f87171; }
+    .sahne-gecis { animation: belir .6s ease; }
+    .secenek-gir { animation: belir .5s ease both; }
+    .secenek-gir:nth-child(2) { animation-delay: .1s; }
+    .secenek-gir:nth-child(3) { animation-delay: .2s; }
+    .bilgi-kutu { padding: .9rem 1.1rem; border-radius: 1rem; font-size: .95rem; text-align: left;
+      background: rgba(56,189,248,.08); border: 1px solid rgba(56,189,248,.3); color: #cbd5e1; }
+    #sahneMetin { cursor: pointer; }
+  </style>
+</head>
+
+<body class="bg-gece text-slate-200 font-body antialiased min-h-screen">
+
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-gece/80 border-b border-white/10">
+    <div class="max-w-3xl mx-auto flex items-center justify-between px-5 py-3">
+      <a href="../index.html" class="font-display font-extrabold text-lg bg-gradient-to-r from-altin via-ates to-bozkurt bg-clip-text text-transparent">🐺 Destanlar Diyarı</a>
+      <div class="flex items-center gap-3 text-sm">
+        <span id="adimBilgi" class="text-slate-400"></span>
+        <span class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-full px-3 py-1">
+          ⭐ <b id="xpSayac" class="text-altin">0</b> XP
+        </span>
+        <button id="basaBtn" class="hover:text-altin" title="Baştan başla">↺</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-5 py-8">
+    <h1 id="hikayeBaslik" class="font-display font-extrabold text-3xl sm:text-4xl text-center"></h1>
+
+    <div id="hataKutu" class="hidden mt-10 text-center">
+      <p class="text-xl font-bold">Bu destan bulunamadı 😕</p>
+      <a href="../index.html" class="btn-ates mt-6 inline-block">Ana sayfaya dön</a>
+    </div>
+
+    <!-- Karakter istatistikleri -->
+    <section id="statlar" class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3" aria-label="Kahraman özellikleri"></section>
+
+    <!-- Sahne -->
+    <article id="sahneKart" class="hikaye-kutu mt-6">
+      <div class="text-center">
+        <div id="sahneEmoji" class="text-6xl float"></div>
+        <h2 id="sahneBaslik" class="mt-2 font-display font-bold text-2xl text-altin"></h2>
+      </div>
+      <p id="sahneMetin" class="mt-5 text-lg leading-relaxed min-h-[9rem]" title="Metni hızlandırmak için tıkla"></p>
+      <div id="bilgiKutu" class="bilgi-kutu hidden mt-4"></div>
+      <div id="secenekler" class="mt-6 grid gap-3"></div>
+    </article>
+
+    <!-- Bitiş -->
+    <article id="sonKart" class="hikaye-kutu mt-6 text-center hidden"></article>
+  </main>
+
+  <!-- Veri önce, motor sonra -->
+  <script src="../data/stories/ergenekon.js"></script>
+  <script src="../js/story-engine.js"></script>
+</body>
+</html>
