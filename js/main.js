@@ -67,6 +67,21 @@ function xpEkle(miktar) {
 }
 xpSayac.textContent = xpYukle();
 
+/* ---------- 4b) Destan kartlarında ilerleme, rozet vitrininde kazanılanlar ---------- */
+(function ilerleme() {
+  const oku = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch (e) { return v; } };
+  document.querySelectorAll('[data-story]').forEach((kart) => {
+    const toplam = Number(kart.dataset.sonlar) || 0;
+    const bulunan = oku('dd_endings_' + kart.dataset.story, []).length;
+    const etiket = kart.querySelector('.etiket');
+    if (etiket && bulunan > 0) etiket.textContent = bulunan + '/' + toplam + ' son';
+  });
+  const rozetler = oku('dd_badges', []);
+  document.querySelectorAll('.rozet[data-rozet]').forEach((r) => {
+    r.classList.add(rozetler.includes(r.dataset.rozet) ? 'kazanildi' : 'kilitli');
+  });
+})();
+
 /* ---------- 5) Mini interaktif hikaye (Ergenekon demosu) ----------
    Hikaye bir "sahne grafı"dır: her sahnenin metni ve seçenekleri vardır.
    Yeni destanlar eklemek için sadece bu veri yapısını (ileride JSON dosyasını) çoğaltırsın. */

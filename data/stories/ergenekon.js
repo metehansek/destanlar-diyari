@@ -1,6 +1,5 @@
 /* ===== Hikaye verisi: Ergenekon =====
-   Not: Veri .js olarak tutuluyor ki index.html'e çift tıklayarak açtığında
-   (file://) tarayıcı engeli olmadan çalışsın. Sunucuya taşıyınca .json'a çevirebiliriz. */
+   Veri .js olarak tutuluyor: dosyaya çift tıklayınca (file://) da çalışsın diye. */
 window.STORIES = window.STORIES || {};
 
 window.STORIES.ergenekon = {
@@ -8,8 +7,10 @@ window.STORIES.ergenekon = {
   baslik: 'Ergenekon',
   emoji: '⛰️',
   rozet: { id: 'ergenekon-kurtarici', ad: '🔥 Ergenekon Kurtarıcısı' },
+  ustaRozet: { id: 'ergenekon-ustasi', ad: '⛰️ Ergenekon Ustası' },
   ilkBitisXP: 50,
   yeniBitisXP: 15,
+  tumSonlarXP: 100,
 
   istatistikler: [
     { key: 'birlik',   ad: 'Birlik',   ikon: '🤝', renk: '#34d399' },
@@ -38,7 +39,7 @@ window.STORIES.ergenekon = {
         'Kurultayda herkes aynı anda konuşuyor. Kimi "Dağı aşmak imkânsız!" diyor, kimi "Burada kalalım" diye ısrar ediyor. Sonra ellerinin kömürden kapkara olduğu yaşlı bir demirci ustası ayağa kalkıyor: "Bu dağ demirden. Demir ise ateşte erir. Yeter ki hepimiz birlikte çalışalım."',
       bilgi: 'Kurultay, eski Türk devletlerinde önemli kararların alındığı danışma meclisidir. Kağan bile büyük kararları tek başına almazdı.',
       secenekler: [
-        { yazi: '🔨 Demirci ustasını dinle ve bir plan yap', git: 'plan', etki: { bilgelik: 2 } },
+        { yazi: '🔨 Demirci ustasını dinle ve bir plan yap', git: 'plan', etki: { bilgelik: 2 }, bayrak: 'kurultay' },
         { yazi: '🔥 "Konuşmak yeter, hemen başlayalım!" de', git: 'hazirlik', etki: { cesaret: 1, birlik: 1 } },
       ],
     },
@@ -49,7 +50,7 @@ window.STORIES.ergenekon = {
       metin:
         'Genç alpler günlerce yürüdü ve dağın en ince görünen yerine ulaştı. Kayalar kızıl, kayalar ağır... Elini dokunduğunda demir kokusu burnuna doluyor. Tam o sırada karların arasında bir gölge beliriyor: Gri tüylü, gözleri parıldayan bir kurt! Sana bakıp yavaşça yürümeye başlıyor.',
       secenekler: [
-        { yazi: '🐺 Kurdun izini takip et', git: 'kurt', etki: { cesaret: 1, bilgelik: 1 } },
+        { yazi: '🐺 Kurdun izini takip et', git: 'kurt', etki: { cesaret: 1, bilgelik: 1 }, bayrak: 'kurtIzi' },
         { yazi: '🏃 Hemen geri dön, bulduğunu halka anlat', git: 'plan', etki: { birlik: 1, bilgelik: 1 } },
       ],
     },
@@ -71,7 +72,7 @@ window.STORIES.ergenekon = {
       metin:
         'Demirci usta bir kayanın üstüne çizimler yapıyor: "Dağ yetmiş yerinden delinecek. Her delikte bir körük, her körüğün yanında koca bir odun ve kömür yığını olacak. Hepsini aynı anda yakıp aynı anda körüklemeliyiz." Gençler heyecanla bakıyor. Peki işi kimlere vereceksin?',
       secenekler: [
-        { yazi: '👥 Her boydan, genç yaşlı gönüllü topla', git: 'hazirlik', etki: { birlik: 2 } },
+        { yazi: '👥 Her boydan, genç yaşlı gönüllü topla', git: 'hazirlik', etki: { birlik: 2 }, bayrak: 'gonullu' },
         { yazi: '💪 Sadece en güçlü alpleri seç', git: 'hazirlik', etki: { cesaret: 1, birlik: -1 } },
       ],
     },
@@ -94,6 +95,7 @@ window.STORIES.ergenekon = {
       metin:
         'Fırtına sonunda dindi. Yetmiş yerde ateşler yanıyor, yetmiş körük aynı ritimle nefes alıyor. Sıcaklıktan kayalar kıpkırmızı kesilmiş, demir damarları parlayarak damlamaya başlıyor. Demirci usta bağırıyor: "Bir güç daha! Dağ eriyor!" Son kararı sen veriyorsun…',
       secenekler: [
+        { yazi: '🐺 Karların arasında bekleyen gri kurda seslen', git: 'sonuc', gerek: 'kurtIzi', bayrak: 'kurtaSeslen' },
         { yazi: '🌬️ Körükleri son güçle çalıştır!', git: 'sonuc', etki: {} },
       ],
     },
@@ -101,20 +103,36 @@ window.STORIES.ergenekon = {
     sonuc: { bitis: true },
   },
 
-  /* Hangi sonla biteceğini istatistiklere göre seçer */
-  bitisSec(s) {
-    const enYuksek = Object.entries(s).sort((a, b) => b[1] - a[1])[0];
-    if (enYuksek[1] < 6) return 'zorlu';
+  /* Hangi sonla biteceğini istatistiklere ve bayraklara göre seçer */
+  bitisSec(s, b) {
+    if (b.has('kurtIzi') && b.has('kurtaSeslen')) return 'bozkurt';
+    if (b.has('kurultay') && b.has('gonullu') && s.birlik >= 7) return 'nevruz';
+    const enYuksek = Object.entries(s).sort((a, c) => c[1] - a[1])[0];
+    if (enYuksek[1] < 7) return 'zorlu';
     return enYuksek[0];
   },
 
   bitisler: {
+    bozkurt: {
+      baslik: 'Bozkurt Önde Gidiyor',
+      emoji: '🐺',
+      metin:
+        'Sen seslenince gri kurt karların arasından çıkıp erimiş geçide doğru koştu. Kurultaya, plana ya da hazırlığa ihtiyacı yoktu, yolu zaten biliyordu. Boylar onun arkasından, dağın ışıklı yarığından dışarı aktı. Gri kurt, en önde, tepeden bakıp onları bekledi. O günden sonra bozkurt, Türklerin yol göstericisi sayıldı.',
+      bilgi: 'Birçok Türk anlatısında bozkurt, halkı karanlıktan aydınlığa çıkaran kutlu rehberdir. Bazı bayraklarda ve damgalarda da kurt başı görülür.',
+    },
+    nevruz: {
+      baslik: 'İlk Nevruz',
+      emoji: '🌸',
+      metin:
+        'Kurultayda karar aldınız, herkes görev aldı, genç yaşlı hep birlikte çalıştınız. Dağ ikiye ayrıldığında içeri ilkbaharın ışığı doldu. Çıkış gününü her yıl kutlamaya söz verdiniz: ateşler yakıldı, demirci ustanın çekici gibi davullar çalındı, çocuklar ateşin üstünden atladı. İlk Nevruz böyle doğdu.',
+      bilgi: 'Rivayete göre Ergenekon\'dan çıkış ilkbaharda gerçekleşti ve bu olay Nevruz kutlamalarıyla ilişkilendirilir. Nevruz bugün de Türk dünyasında baharın gelişi olarak kutlanır.',
+    },
     birlik: {
       baslik: 'Birliğin Zaferi',
       emoji: '🤝',
       metin:
         'Dağ ikiye ayrıldı ve içeri ışık doldu! Çıkışı birlikte açtığınız için hiç kimse geride kalmadı. Yaşlılar çocukları omuzlarında taşıdı, boylar el ele dışarı çıktı. "Birlik olursak dağlar bile yol verir" sözü o gün doğdu.',
-      bilgi: 'Rivayete göre Ergenekon\'dan çıkış ilkbaharda gerçekleşti ve bu olay Nevruz kutlamalarıyla ilişkilendirilir. Nevruz bugün de Türk dünyasında baharın gelişi olarak kutlanır.',
+      bilgi: 'Türk destanlarında en büyük zafer, çoğu zaman kuvvetle değil birlikle kazanılır. Ergenekon da bunun en bilinen örneğidir.',
     },
     cesaret: {
       baslik: 'Cesurların Zaferi',

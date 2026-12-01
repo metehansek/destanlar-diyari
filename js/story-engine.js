@@ -1,11 +1,12 @@
 /* ===== Destanlar Diyarı – İnteraktif Hikaye Motoru =====
-   Veriyi window.STORIES[id] içinden okur. Yeni destan = yeni veri dosyası. */
+   - Hikaye verisi data/stories/<id>.js dosyasından yüklenir (id adres çubuğundan gelir).
+   - Seçimler istatistikleri değiştirir ve "bayrak" bırakabilir; son, bunlara göre seçilir.
+   - Bir seçenekte `gerek: 'bayrak'` varsa yalnızca o bayrak alınmışsa görünür. */
 (function () {
   'use strict';
 
   const params = new URLSearchParams(location.search);
-  const id = params.get('id') || 'ergenekon';
-  const story = (window.STORIES || {})[id];
+  const id = (params.get('id') || 'ergenekon').toLowerCase();
 
   const $ = (s) => document.getElementById(s);
   const el = {
@@ -18,40 +19,59 @@
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KAYIT = 'dd_story_' + id;
-  let durum = null;       // { sahne, stats, adim }
+  let story = null;
+  let durum = null;       // { sahne, stats, adim, bayraklar: [] }
   let timer = null;
 
   /* ---------- Depolama ---------- */
-  const oku = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
-  const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const oku = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch (e) { return v; } };
+  const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const xpAl = () => Number(localStorage.getItem('dd_xp') || 0);
   function xpEkle(n) {
-    try { localStorage.setItem('dd_xp', xpAl() + n); } catch {}
+    try { localStorage.setItem('dd_xp', xpAl() + n); } catch (e) {}
     el.xp.textContent = xpAl();
   }
 
-  /* ---------- Başlat ---------- */
-  if (!story) {
+  /* ---------- Başlangıç: hikaye dosyasını yükle ---------- */
+  el.xp.textContent = xpAl();
+  el.basaBtn.addEventListener('click', () => { if (story) yeniOyun(); });
+
+  function hataGoster() {
     el.hata.classList.remove('hidden');
     el.sahne.classList.add('hidden');
-    return;
+    el.statlar.innerHTML = '';
   }
-  document.title = story.baslik + ' | Destanlar Diyarı';
-  el.baslik.textContent = story.emoji + ' ' + story.baslik;
-  el.xp.textContent = xpAl();
-  el.basaBtn.addEventListener('click', () => { yeniOyun(); });
 
-  const kayitli = oku(KAYIT, null);
-  if (kayitli && story.sahneler[kayitli.sahne] && !story.sahneler[kayitli.sahne].bitis) {
-    durum = kayitli;
+  if (!/^[a-z0-9-]+$/.test(id)) {
+    hataGoster();
   } else {
-    durum = yeniDurum();
+    const s = document.createElement('script');
+    s.src = '../data/stories/' + id + '.js';
+    s.onload = () => {
+      story = (window.STORIES || {})[id];
+      if (story) basla(); else hataGoster();
+    };
+    s.onerror = hataGoster;
+    document.head.appendChild(s);
   }
-  statlariCiz();
-  sahneGoster(durum.sahne);
+
+  function basla() {
+    document.title = story.baslik + ' | Destanlar Diyarı';
+    el.baslik.textContent = story.emoji + ' ' + story.baslik;
+
+    const kayitli = oku(KAYIT, null);
+    if (kayitli && story.sahneler[kayitli.sahne] && !story.sahneler[kayitli.sahne].bitis) {
+      durum = kayitli;
+      durum.bayraklar = durum.bayraklar || [];
+    } else {
+      durum = yeniDurum();
+    }
+    statlariCiz();
+    sahneGoster(durum.sahne);
+  }
 
   function yeniDurum() {
-    return { sahne: story.baslangicSahne, stats: { ...story.baslangic }, adim: 1 };
+    return { sahne: story.baslangicSahne, stats: { ...story.baslangic }, adim: 1, bayraklar: [] };
   }
   function yeniOyun() {
     durum = yeniDurum();
@@ -85,6 +105,10 @@
   }
 
   /* ---------- Sahne ---------- */
+  function gorunenSecenekler(sahne) {
+    return sahne.secenekler.filter((sec) => !sec.gerek || durum.bayraklar.includes(sec.gerek));
+  }
+
   function sahneGoster(sahneId) {
     const sahne = story.sahneler[sahneId];
     if (!sahne) return;
@@ -107,7 +131,7 @@
         el.bilgi.innerHTML = '<strong>💡 Biliyor muydun?</strong> ' + sahne.bilgi;
         el.bilgi.classList.remove('hidden');
       }
-      sahne.secenekler.forEach((sec) => {
+      gorunenSecenekler(sahne).forEach((sec) => {
         const b = document.createElement('button');
         b.className = 'secenek secenek-gir';
         b.textContent = sec.yazi;
@@ -119,7 +143,10 @@
 
   function secimYap(sec) {
     const etki = sec.etki || {};
-    Object.keys(etki).forEach((k) => { durum.stats[k] = Math.max(0, Math.min(10, durum.stats[k] + etki[k])); });
+    Object.keys(etki).forEach((k) => {
+      durum.stats[k] = Math.max(0, Math.min(10, durum.stats[k] + etki[k]));
+    });
+    if (sec.bayrak && !durum.bayraklar.includes(sec.bayrak)) durum.bayraklar.push(sec.bayrak);
     durum.adim += 1;
     statlariCiz(etki);
     sahneGoster(sec.git);
@@ -148,30 +175,37 @@
 
   /* ---------- Bitiş ---------- */
   function bitisGoster() {
-    const bitisAnahtar = story.bitisSec(durum.stats);
+    const bitisAnahtar = story.bitisSec(durum.stats, new Set(durum.bayraklar));
     const son = story.bitisler[bitisAnahtar];
+    const toplamSon = Object.keys(story.bitisler).length;
 
-    // İlerleme ve ödüller
     const bKey = 'dd_endings_' + id;
     const gorulen = oku(bKey, []);
     const yeni = !gorulen.includes(bitisAnahtar);
     const ilk = gorulen.length === 0;
     let kazanilanXP = 0;
-    let yeniRozet = false;
+    const yeniRozetler = [];
+
     if (yeni) {
       gorulen.push(bitisAnahtar);
       yaz(bKey, gorulen);
-      kazanilanXP = ilk ? story.ilkBitisXP : story.yeniBitisXP;
-      xpEkle(kazanilanXP);
+      kazanilanXP += ilk ? story.ilkBitisXP : story.yeniBitisXP;
     }
+    const tumuBulundu = gorulen.length >= toplamSon;
     const rozetler = oku('dd_badges', []);
-    if (!rozetler.includes(story.rozet.id)) {
-      rozetler.push(story.rozet.id);
-      yaz('dd_badges', rozetler);
-      yeniRozet = true;
+    const rozetVer = (r) => {
+      if (r && !rozetler.includes(r.id)) { rozetler.push(r.id); yeniRozetler.push(r.ad); }
+    };
+    rozetVer(story.rozet);
+    if (tumuBulundu && story.ustaRozet) {
+      const onceki = rozetler.includes(story.ustaRozet.id);
+      rozetVer(story.ustaRozet);
+      if (!onceki) kazanilanXP += story.tumSonlarXP || 0;
     }
+    yaz('dd_badges', rozetler);
+    if (kazanilanXP) xpEkle(kazanilanXP);
 
-    try { localStorage.removeItem(KAYIT); } catch {}
+    try { localStorage.removeItem(KAYIT); } catch (e) {}
     el.sahne.classList.add('hidden');
     el.son.classList.remove('hidden');
     el.son.classList.remove('sahne-gecis'); void el.son.offsetWidth; el.son.classList.add('sahne-gecis');
@@ -180,6 +214,14 @@
     const ozet = story.istatistikler.map((s) =>
       `<span class="rozet !text-xs">${s.ikon} ${s.ad}: ${durum.stats[s.key]}</span>`).join('');
 
+    // Bulunan / bulunmayan sonlar
+    const sonlar = Object.keys(story.bitisler).map((k) => {
+      const b = story.bitisler[k];
+      return gorulen.includes(k)
+        ? `<span class="son-etiket bulundu" title="${b.baslik}">${b.emoji} ${b.baslik}</span>`
+        : `<span class="son-etiket kilitli" title="Henüz bulunmadı">❓ ???</span>`;
+    }).join('');
+
     el.son.innerHTML =
       `<div class="text-7xl mb-3">${son.emoji}</div>
        <h2 class="font-display font-extrabold text-3xl text-altin">${son.baslik}</h2>
@@ -187,13 +229,17 @@
        <div class="bilgi-kutu mt-6"><strong>💡 Biliyor muydun?</strong> ${son.bilgi}</div>
        <div class="mt-6 flex flex-wrap justify-center gap-2">${ozet}</div>
        <div class="mt-6 space-y-2">
-         ${kazanilanXP ? `<p class="font-bold text-altin">⭐ +${kazanilanXP} XP kazandın!</p>` : '<p class="text-slate-400 text-sm">Bu sonu daha önce görmüştün, yeni bir son için farklı seçimler dene.</p>'}
-         ${yeniRozet ? `<p class="font-bold text-yesil">🏅 Yeni rozet: ${story.rozet.ad}</p>` : ''}
-         <p class="text-sm text-slate-400">Bulduğun son: ${gorulen.length} / ${Object.keys(story.bitisler).length}</p>
+         ${kazanilanXP ? `<p class="font-bold text-altin">⭐ +${kazanilanXP} XP kazandın!</p>` : '<p class="text-slate-400 text-sm">Bu sonu daha önce görmüştün. Yeni bir son için farklı seçimler dene.</p>'}
+         ${yeniRozetler.map((r) => `<p class="font-bold text-yesil">🏅 Yeni rozet: ${r}</p>`).join('')}
+         ${tumuBulundu ? '<p class="font-bold text-bozkurt">🌟 Bu destanın bütün sonlarını buldun!</p>' : ''}
+       </div>
+       <div class="mt-6">
+         <p class="text-sm text-slate-400 mb-2">Bulduğun sonlar: ${gorulen.length} / ${toplamSon}</p>
+         <div class="flex flex-wrap justify-center gap-2">${sonlar}</div>
        </div>
        <div class="mt-8 flex flex-wrap justify-center gap-3">
          <button id="tekrarBtn" class="btn-ates">↺ Tekrar Oyna</button>
-         <a href="../index.html" class="btn-cerceve">🏠 Ana Sayfa</a>
+         <a href="../index.html#destanlar" class="btn-cerceve">📜 Diğer Destanlar</a>
        </div>`;
     $('tekrarBtn').addEventListener('click', yeniOyun);
     window.scrollTo({ top: 0, behavior: 'smooth' });

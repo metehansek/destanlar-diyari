@@ -103,9 +103,9 @@
           </div>
 
           <dl class="mt-12 grid grid-cols-3 gap-4 max-w-md text-center">
-            <div class="stat"><dt class="text-xs text-slate-400">Destan</dt><dd class="font-display text-2xl font-extrabold text-altin">12+</dd></div>
-            <div class="stat"><dt class="text-xs text-slate-400">Mini Oyun</dt><dd class="font-display text-2xl font-extrabold text-gokmavi">6</dd></div>
-            <div class="stat"><dt class="text-xs text-slate-400">Rozet</dt><dd class="font-display text-2xl font-extrabold text-yesil">30</dd></div>
+            <div class="stat"><dt class="text-xs text-slate-400">Destan</dt><dd class="font-display text-2xl font-extrabold text-altin">5</dd></div>
+            <div class="stat"><dt class="text-xs text-slate-400">Mini Oyun</dt><dd class="font-display text-2xl font-extrabold text-gokmavi">3</dd></div>
+            <div class="stat"><dt class="text-xs text-slate-400">Rozet</dt><dd class="font-display text-2xl font-extrabold text-yesil">10</dd></div>
           </dl>
         </div>
 
@@ -135,26 +135,31 @@
         <div class="mt-14 grid lg:grid-cols-5 gap-8">
           <!-- Destan kartları -->
           <div class="lg:col-span-2 space-y-4 reveal">
-            <article class="destan-kart" onclick="location.href='pages/hikaye.html?id=ergenekon'" role="link" tabindex="0">
+            <a class="destan-kart" href="pages/hikaye.html?id=ergenekon" data-story="ergenekon" data-sonlar="6">
               <span class="text-4xl">⛰️</span>
               <div><h3>Ergenekon</h3><p>Demir dağı eritip özgürlüğe çıkış.</p></div>
-              <span class="etiket bg-ates/20 text-ates">Açık</span>
-            </article>
-            <article class="destan-kart">
+              <span class="etiket bg-ates/20 text-ates">Oyna</span>
+            </a>
+            <a class="destan-kart" href="pages/hikaye.html?id=bozkurt" data-story="bozkurt" data-sonlar="6">
               <span class="text-4xl">🐺</span>
               <div><h3>Bozkurt Destanı</h3><p>Kutlu kurdun izinde bir yolculuk.</p></div>
-              <span class="etiket bg-bozkurt/20 text-bozkurt">Yakında</span>
-            </article>
-            <article class="destan-kart">
+              <span class="etiket bg-ates/20 text-ates">Oyna</span>
+            </a>
+            <a class="destan-kart" href="pages/hikaye.html?id=oguz-kagan" data-story="oguz-kagan" data-sonlar="6">
               <span class="text-4xl">🏹</span>
-              <div><h3>Oğuz Kağan</h3><p>Dünyayı fetheden büyük kağan.</p></div>
-              <span class="etiket bg-bozkurt/20 text-bozkurt">Yakında</span>
-            </article>
-            <article class="destan-kart">
+              <div><h3>Oğuz Kağan</h3><p>Altın yay, gümüş oklar ve büyük kağan.</p></div>
+              <span class="etiket bg-ates/20 text-ates">Oyna</span>
+            </a>
+            <a class="destan-kart" href="pages/hikaye.html?id=yaratilis" data-story="yaratilis" data-sonlar="6">
               <span class="text-4xl">🌳</span>
-              <div><h3>Yaratılış Destanı</h3><p>Kayra Han ve Ak Ana'nın hikayesi.</p></div>
-              <span class="etiket bg-bozkurt/20 text-bozkurt">Yakında</span>
-            </article>
+              <div><h3>Yaratılış Destanı</h3><p>Kayra Han, Ak Ana ve dünyanın doğuşu.</p></div>
+              <span class="etiket bg-ates/20 text-ates">Oyna</span>
+            </a>
+            <a class="destan-kart" href="pages/hikaye.html?id=kurtulus-savasi" data-story="kurtulus-savasi" data-sonlar="5">
+              <span class="text-4xl">🇹🇷</span>
+              <div><h3>Kurtuluş Savaşı</h3><p>Mustafa Kemal'in gözünden Milli Mücadele.</p></div>
+              <span class="etiket bg-ates/20 text-ates">Oyna</span>
+            </a>
           </div>
 
           <!-- Mini hikaye oynatıcı (demo) -->
@@ -209,8 +214,16 @@
             <span class="rozet">🥉 Çırak Alp</span>
             <span class="rozet">🥈 Yiğit Okçu</span>
             <span class="rozet">🥇 Kağan</span>
-            <span class="rozet">🐺 Bozkurt'un Dostu</span>
-            <span class="rozet">🔥 Ergenekon Kurtarıcısı</span>
+            <span class="rozet" data-rozet="ergenekon-kurtarici">🔥 Ergenekon Kurtarıcısı</span>
+            <span class="rozet" data-rozet="bozkurt-dostu">🐺 Bozkurt'un Dostu</span>
+            <span class="rozet" data-rozet="oguz-yoldasi">🏹 Oğuz'un Yoldaşı</span>
+            <span class="rozet" data-rozet="yaratilis-bilgesi">🌳 Yaratılış Bilgesi</span>
+            <span class="rozet" data-rozet="milli-mucadele">🇹🇷 Milli Mücadele Ruhu</span>
+            <span class="rozet" data-rozet="ergenekon-ustasi">⛰️ Ergenekon Ustası</span>
+            <span class="rozet" data-rozet="bozkurt-ustasi">🌙 Kurdun Evladı</span>
+            <span class="rozet" data-rozet="oguz-ustasi">👑 Büyük Kağan</span>
+            <span class="rozet" data-rozet="yaratilis-ustasi">🌌 Evrenin Bekçisi</span>
+            <span class="rozet" data-rozet="cumhuriyet-kurucusu">⭐ Cumhuriyet Yolcusu</span>
           </div>
         </div>
       </div>

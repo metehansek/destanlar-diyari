@@ -136,6 +136,9 @@ body {
   transition: transform .2s;
 }
 .rozet:hover { transform: scale(1.08) rotate(-2deg); }
+.rozet.kilitli { opacity: .4; filter: grayscale(.7); }
+.rozet.kazanildi { box-shadow: 0 0 18px rgba(251,191,36,.45); }
+a.destan-kart { text-decoration: none; color: inherit; }
 
 /* ---------- Stüdyo ---------- */
 .studyo-sec {

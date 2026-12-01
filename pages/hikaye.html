@@ -32,6 +32,9 @@
     .bilgi-kutu { padding: .9rem 1.1rem; border-radius: 1rem; font-size: .95rem; text-align: left;
       background: rgba(56,189,248,.08); border: 1px solid rgba(56,189,248,.3); color: #cbd5e1; }
     #sahneMetin { cursor: pointer; }
+    .son-etiket { padding: .3rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+    .son-etiket.bulundu { background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.4); color: #6ee7b7; }
+    .son-etiket.kilitli { background: rgba(255,255,255,.04); border: 1px dashed rgba(255,255,255,.2); color: #64748b; }
   </style>
 </head>
 
@@ -76,8 +79,7 @@
     <article id="sonKart" class="hikaye-kutu mt-6 text-center hidden"></article>
   </main>
 
-  <!-- Veri önce, motor sonra -->
-  <script src="../data/stories/ergenekon.js"></script>
+  <!-- Motor, adres çubuğundaki ?id=... değerine göre hikaye dosyasını kendisi yükler -->
   <script src="../js/story-engine.js"></script>
 </body>
 </html>
