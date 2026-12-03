@@ -22,6 +22,7 @@
   };
   const ROZET_AD = { kagan: '🥇 Kağan', 'yigit-okcu': '🥈 Yiğit Okçu', 'cirak-alp': '🥉 Çırak Alp', 'destan-avcisi': '🎯 Destan Avcısı' };
 
+  let kahraman = null; try { if (window.DDKahraman) kahraman = DDKahraman.yukle(); } catch (e) {}
   let s, t = 0, kalan = SURE, kilit = false, sonda = false, durum = 'bekle';
   let hero, golge, kurt, sarsinti = 0, zafer = 0;
 
@@ -167,7 +168,7 @@
     // Bozkurt
     Cizim.kurt(ctx, kurt.x, YER + 8 - Math.sin(clamp(kurt.ziplama, 0, 1) * Math.PI) * 50, { olcek: 0.85, yon: 1, t, kos: hero.kos });
     // kahraman
-    Cizim.alp(ctx, hero.x, YER + 6 - Math.sin(clamp(hero.ziplama, 0, 1) * Math.PI) * 60, { olcek: 1.35, yon: 1, t, kos: hero.kos, yay: true });
+    Cizim.alp(ctx, hero.x, YER + 6 - Math.sin(clamp(hero.ziplama, 0, 1) * Math.PI) * 60, { olcek: 1.35, yon: 1, t, kos: hero.kos, yay: true, tunik: kahraman ? DDKahraman.SECENEK.tunik[kahraman.tunik] : undefined, bork: kahraman ? DDKahraman.SECENEK.bork[kahraman.bork] : undefined });
     // ilerleme noktaları
     for (let i = 0; i < G.SORU_SAYISI; i++) {
       ctx.fillStyle = i < s.sira + (s.cevaplandi ? 1 : 0) ? '#fbbf24' : 'rgba(255,255,255,.35)';

@@ -3,22 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yakında | Destanlar Diyarı</title>
+  <title>Kahraman Stüdyosu | Destanlar Diyarı</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme: { extend: {
       fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
       colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .studyo-ana { display: grid; gap: 1.2rem; grid-template-columns: minmax(0, 480px) 1fr; align-items: start; margin-top: 1rem; }
+    @media (max-width: 860px) { .studyo-ana { grid-template-columns: 1fr; } }
+    .onizleme { position: relative; border-radius: 1.4rem; overflow: hidden; border: 1px solid rgba(255,255,255,.14); background: #12162e; }
+    .onizleme canvas { width: 100%; height: auto; display: block; }
+    .kimlik { position: absolute; left: 0; right: 0; top: .8rem; text-align: center; pointer-events: none; }
+    .kimlik b { display: block; font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--altin); text-shadow: 0 2px 8px #000a; }
+    .kimlik span { font-size: .9rem; color: #e2e8f0; }
+    .panel-kutu { display: grid; gap: .9rem; }
+    .grup { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 1rem; padding: .8rem 1rem; }
+    .grup h3 { font-family: 'Rubik', sans-serif; font-weight: 700; font-size: .85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .5rem; }
+    .satir { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .sec-dugme { font: inherit; cursor: pointer; padding: .4rem .9rem; border-radius: 999px; color: #e2e8f0; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); }
+    .sec-dugme[aria-pressed="true"] { border-color: var(--altin); background: rgba(251,191,36,.16); color: var(--altin); font-weight: 800; }
+    .renk-dugme { width: 2rem; height: 2rem; border-radius: 50%; cursor: pointer; border: 3px solid transparent; outline: 1px solid rgba(255,255,255,.3); }
+    .renk-dugme[aria-pressed="true"] { border-color: #fff; transform: scale(1.12); }
+    #adGiris { width: 100%; box-sizing: border-box; padding: .5rem .8rem; border-radius: .8rem; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2); color: #fff; font: inherit; }
+    .eylem { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+    #kayitDurum { font-size: .85rem; color: #94a3b8; }
+    .eylem .btn-cerceve { background: transparent; color: #e2e8f0; cursor: pointer; font: inherit; }
+    .gizlilik { font-size: .8rem; color: #94a3b8; }
+  </style>
 </head>
-<body class="bg-gece text-slate-200 font-body min-h-screen flex items-center justify-center px-5 text-center">
-  <div>
-    <div class="text-8xl float">🛠️</div>
-    <h1 class="mt-4 font-display font-extrabold text-3xl">Bu bölüm yapım aşamasında</h1>
-    <p class="mt-3 text-slate-400">Demirciler hâlâ çalışıyor, çok yakında burada olacak!</p>
-    <a href="../index.html" class="btn-ates mt-8 inline-block">🏠 Ana Sayfaya Dön</a>
-  </div>
+<body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
+  <header class="oyun-ust"><div class="oyun-ust-ic">
+    <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
+    <div style="display:flex;gap:.7rem;align-items:center">
+      <a href="oyunlar.html" class="xp-rozet">🎮 Oyunlar</a>
+      <span class="xp-rozet">⭐ <b id="xpSayac">0</b> XP</span>
+    </div>
+  </div></header>
+
+  <main class="oyun-sayfa">
+    <h1 class="oyun-baslik">🛡️ Kahraman Stüdyosu</h1>
+    <p class="oyun-alt">Kendi destan kahramanını yarat: sınıfını, kıyafetini ve yol arkadaşını seç. Kahramanın Destan Avı'nda seninle koşar!</p>
+
+    <div class="studyo-ana">
+      <div class="onizleme">
+        <canvas id="kahramanCanvas" aria-label="Kahraman önizlemesi"></canvas>
+        <div class="kimlik"><b id="kartAd">Börte</b><span id="kartSinif">⚔️ Alp</span></div>
+      </div>
+
+      <div class="panel-kutu">
+        <div class="grup"><h3>Adın</h3><input id="adGiris" maxlength="16" autocomplete="off" aria-label="Kahraman adı" placeholder="Kahramanının adı" /></div>
+        <div class="grup"><h3>Sınıf</h3><div class="satir" id="sinifSec"></div><p id="sinifBilgi" class="gizlilik" style="margin-top:.5rem"></p></div>
+        <div class="grup"><h3>Yol arkadaşı</h3><div class="satir" id="yoldasSec"></div></div>
+        <div class="grup"><h3>Ten rengi</h3><div class="satir" id="tenSec"></div></div>
+        <div class="grup"><h3>Saç rengi</h3><div class="satir" id="sacSec"></div></div>
+        <div class="grup"><h3>Kıyafet rengi</h3><div class="satir" id="tunikSec"></div></div>
+        <div class="grup"><h3>Başlık rengi</h3><div class="satir" id="borkSec"></div></div>
+        <div class="grup"><h3>Sancak rengi</h3><div class="satir" id="sancakSec"></div></div>
+        <div class="eylem">
+          <button id="kaydetBtn" class="btn-ates" type="button">💾 Kaydet</button>
+          <button id="rastgeleBtn" class="btn-cerceve" type="button">🎲 Rastgele</button>
+          <button id="indirBtn" class="btn-cerceve" type="button">🖼️ Resmi İndir</button>
+          <span id="kayitDurum"></span>
+        </div>
+        <p class="gizlilik">🔒 Kahramanın yalnızca bu cihazın tarayıcısında saklanır. Fotoğraf, gerçek ad veya kişisel bilgi girmene gerek yok.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/games/ortak.js"></script>
+  <script src="../js/games/studyo.js"></script>
 </body>
 </html>
