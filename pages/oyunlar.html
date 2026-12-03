@@ -3,22 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yakında | Destanlar Diyarı</title>
+  <title>Oyunlar ve Testler | Destanlar Diyarı</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme: { extend: {
       fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
       colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .oyun-liste { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); margin-top: 1.5rem; }
+    .merkez-kart h2 { font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 1.3rem; position: relative; }
+    .merkez-kart p { color: #cbd5e1; position: relative; margin-top: .4rem; line-height: 1.5; font-size: .95rem; }
+    .merkez-kart .ikon { font-size: 2.6rem; position: relative; }
+    .merkez-kart .durum { position: relative; margin-top: .8rem; font-size: .85rem; color: var(--altin); font-weight: 700; }
+    .merkez-kart .git { position: relative; display: inline-block; margin-top: .8rem; font-weight: 800; }
+  </style>
 </head>
-<body class="bg-gece text-slate-200 font-body min-h-screen flex items-center justify-center px-5 text-center">
-  <div>
-    <div class="text-8xl float">🛠️</div>
-    <h1 class="mt-4 font-display font-extrabold text-3xl">Bu bölüm yapım aşamasında</h1>
-    <p class="mt-3 text-slate-400">Demirciler hâlâ çalışıyor, çok yakında burada olacak!</p>
-    <a href="../index.html" class="btn-ates mt-8 inline-block">🏠 Ana Sayfaya Dön</a>
-  </div>
+<body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
+  <header class="oyun-ust"><div class="oyun-ust-ic">
+    <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
+    <span class="xp-rozet">⭐ <b id="xpSayac">0</b> XP</span>
+  </div></header>
+  <main class="oyun-sayfa">
+    <h1 class="oyun-baslik">🎮 Oyunlar ve Testler</h1>
+    <p class="oyun-alt">Üç oyun, üç farklı yetenek: refleks, strateji ve bilgi. Her oyunun bir sonu var: kazan, rozet topla!</p>
+    <div class="oyun-liste">
+      <a class="merkez-kart" href="okcu.html" style="--renk:#ff6b35">
+        <div class="ikon">🏹</div><h2>Mete Han'ın Okçuları</h2>
+        <p>Atlı ve yaya hedefleri vur. 3 dalga sürer, sonunda rütben belirlenir.</p>
+        <div class="durum" id="durumOkcu"></div><span class="git">Oyna →</span>
+      </a>
+      <a class="merkez-kart" href="malazgirt.html" style="--renk:#38bdf8">
+        <div class="ikon">⚔️</div><h2>Malazgirt Taktiği</h2>
+        <p>Alp Arslan'sın! Taktik kartlarıyla birliklerini yönet. En çok 7 turda savaş biter, 5 farklı son var.</p>
+        <div class="durum" id="durumMalazgirt"></div><span class="git">Oyna →</span>
+      </a>
+      <a class="merkez-kart" href="destan-avi.html" style="--renk:#fbbf24">
+        <div class="ikon">🎯</div><h2>Destan Avı</h2>
+        <p>10 soruluk bilgi yarışması. Doğru bil, Destan Ağacı'na koş; yanlışta gölge yetişir!</p>
+        <div class="durum" id="durumAvi"></div><span class="git">Oyna →</span>
+      </a>
+    </div>
+    <p class="oyun-alt" style="margin-top:2rem"><a href="../index.html" class="btn-cerceve">🏠 Ana Sayfa</a></p>
+  </main>
+  <script src="../js/games/ortak.js"></script>
+  <script>
+    DD.xpGoster();
+    const rozet = DD.oku('dd_badges', []);
+    const rutbeAd = ['Acemi', 'Çırak Alp', 'Yiğit Okçu', 'Kağan'];
+    const rr = DD.oku('dd_okcu_rutbe', 0), rk = DD.oku('dd_rekor_okcu', 0);
+    document.getElementById('durumOkcu').textContent = rk ? '🏅 Rekor: ' + rk + (rr ? ' · ' + rutbeAd[rr] : '') : 'Henüz oynanmadı';
+    const ms = DD.oku('dd_oyun_son_malazgirt', []);
+    document.getElementById('durumMalazgirt').textContent = ms.length ? '🌙 ' + ms.length + '/5 son bulundu' : 'Henüz oynanmadı';
+    const ra = DD.oku('dd_rekor_destan-avi', 0);
+    document.getElementById('durumAvi').textContent = ra ? '🏅 Rekor: ' + ra + ' puan' : 'Henüz oynanmadı';
+  </script>
 </body>
 </html>

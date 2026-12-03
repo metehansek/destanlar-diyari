@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malazgirt Taktiği | Destanlar Diyarı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
+      colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .moral { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem; font-size: .82rem; font-weight: 700; }
+    .moral-bar { height: .7rem; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+    .moral-ic { height: 100%; border-radius: 999px; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+    .strateji-alt { display: grid; gap: .8rem; margin-top: 1rem; }
+    .olay-kutu { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 1rem; padding: .8rem 1rem; min-height: 4.4rem; }
+    .olay-kutu p#olayYazi { line-height: 1.5; }
+    .olay-kutu p#olayBilgi { color: #7dd3fc; font-size: .88rem; margin-top: .35rem; }
+    .pip { letter-spacing: .15em; color: var(--altin); }
+  </style>
+</head>
+<body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
+  <header class="oyun-ust"><div class="oyun-ust-ic">
+    <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
+    <div style="display:flex;gap:.7rem;align-items:center">
+      <a href="oyunlar.html" class="xp-rozet">🎮 Oyunlar</a>
+      <span class="xp-rozet">⭐ <b id="xpSayac">0</b> XP</span>
+    </div>
+  </div></header>
+
+  <main class="oyun-sayfa">
+    <h1 class="oyun-baslik">⚔️ Malazgirt Taktiği</h1>
+    <p class="oyun-alt">1071. Alp Arslan'ın hafif atlılarıyla ağır Bizans ordusunu yen. Doğru sırayla doğru taktiği seç!</p>
+
+    <div class="oyun-hud">
+      <div class="hud-oge"><small>Tur</small><b id="hudTur">1/7</b></div>
+      <div class="hud-oge"><small>Tuzak</small><b class="pip" id="hudTuzak">○○○</b></div>
+      <div class="hud-oge"><small>Düşman yorgunluğu</small><b class="pip" id="hudYorgun">○○○</b></div>
+    </div>
+
+    <div class="oyun-kutu">
+      <canvas id="oyunCanvas" aria-label="Malazgirt savaş alanı" style="cursor:default"></canvas>
+      <div id="oyunPanel" class="oyun-panel"></div>
+    </div>
+
+    <div class="strateji-alt">
+      <div class="moral"><span>🟦 Türk morali</span><div class="moral-bar"><div id="barTurk" class="moral-ic" style="width:100%;background:#12b5b5"></div></div><span id="sayiTurk">100</span></div>
+      <div class="moral"><span>🟥 Bizans morali</span><div class="moral-bar"><div id="barBiz" class="moral-ic" style="width:100%;background:#c0392b"></div></div><span id="sayiBiz">100</span></div>
+      <div class="olay-kutu"><p id="olayYazi"></p><p id="olayBilgi"></p></div>
+      <div id="kartlar" class="sec-izgara" style="max-width:none"></div>
+    </div>
+  </main>
+
+  <script src="../js/games/ortak.js"></script>
+  <script src="../js/games/malazgirt-mantik.js"></script>
+  <script src="../js/games/malazgirt.js"></script>
+</body>
+</html>

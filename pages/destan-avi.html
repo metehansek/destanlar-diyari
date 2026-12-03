@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destan Avı | Destanlar Diyarı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
+      colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .soru-alan { display: grid; gap: .7rem; margin-top: 1rem; }
+    .soru-ust { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+    #soruKat { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--altin); }
+    #soruMetin { font-family: 'Rubik', sans-serif; font-weight: 700; font-size: clamp(1.05rem, 2.8vw, 1.4rem); line-height: 1.35; }
+    .sure-kap { height: .55rem; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+    #sureBar { height: 100%; width: 100%; border-radius: 999px; }
+    .sec-liste { display: grid; gap: .55rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+    .secenek b { color: var(--altin); margin-right: .3rem; }
+    .secenek.dogru { border-color: #22c55e !important; background: rgba(34,197,94,.18) !important; }
+    .secenek.yanlis { border-color: #ef4444 !important; background: rgba(239,68,68,.18) !important; }
+    .secenek.elendi { opacity: .3; text-decoration: line-through; }
+    .secenek:disabled { cursor: default; }
+    .acik-kutu { min-height: 1.5rem; font-size: .95rem; line-height: 1.5; color: #cbd5e1; }
+    .acik-kutu.dogru { color: #86efac; } .acik-kutu.yanlis { color: #fca5a5; }
+    .jok { font: inherit; cursor: pointer; padding: .35rem .9rem; border-radius: 999px; color: #e2e8f0; background: rgba(125,211,252,.12); border: 1px solid rgba(125,211,252,.4); }
+    .jok:disabled { opacity: .4; cursor: not-allowed; }
+  </style>
+</head>
+<body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
+  <header class="oyun-ust"><div class="oyun-ust-ic">
+    <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
+    <div style="display:flex;gap:.7rem;align-items:center">
+      <a href="oyunlar.html" class="xp-rozet">🎮 Oyunlar</a>
+      <span class="xp-rozet">⭐ <b id="xpSayac">0</b> XP</span>
+    </div>
+  </div></header>
+
+  <main class="oyun-sayfa">
+    <h1 class="oyun-baslik">🎯 Destan Avı</h1>
+    <p class="oyun-alt">Bilgi yarışması: doğru bildikçe kahramanın Destan Ağacı'na koşar, yanlışta Erlik'in gölgesi yaklaşır.</p>
+
+    <div class="oyun-hud">
+      <div class="hud-oge"><small>Soru</small><b id="hudSoru">1/10</b></div>
+      <div class="hud-oge"><small>Doğru</small><b id="hudDogru">0</b></div>
+      <div class="hud-oge"><small>Süre</small><b id="sureYazi">20</b></div>
+    </div>
+
+    <div class="oyun-kutu">
+      <canvas id="oyunCanvas" aria-label="Destan Avı koşu alanı"></canvas>
+      <div id="oyunPanel" class="oyun-panel"></div>
+    </div>
+
+    <div class="soru-alan">
+      <div class="sure-kap"><div id="sureBar"></div></div>
+      <div class="soru-ust"><span id="soruKat"></span><button id="jokerBtn" class="jok" type="button">🐺 Bozkurt İpucu</button></div>
+      <p id="soruMetin"></p>
+      <div id="secenekler" class="sec-liste"></div>
+      <p id="aciklama" class="acik-kutu"></p>
+      <div style="text-align:center"><button id="sonrakiBtn" class="btn-ates gizli" type="button">Sonraki Soru ▶</button></div>
+    </div>
+  </main>
+
+  <script src="../js/games/ortak.js"></script>
+  <script src="../js/games/destan-avi-mantik.js"></script>
+  <script src="../js/games/destan-avi.js"></script>
+</body>
+</html>
