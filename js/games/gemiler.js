@@ -35,6 +35,7 @@
         Math.abs(Math.floor(i / s.b.C) - Math.floor(uc / s.b.C)) + Math.abs((i % s.b.C) - (uc % s.b.C)) === 1;
       k.className = 'kare k-' + (h === '.' ? 'duz' : h) + (yolda ? ' yol' : '') + (komsu ? ' aday' : '');
       k.textContent = i === gemiYeri ? '⛵' : (IKON[h] || (yolda ? '🪵' : ''));
+      if (i === gemiYeri) { k.classList.add('denizci'); k.innerHTML='<span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:100%;--py:50%"></span>'; }
       k.setAttribute('aria-label', AD[h] + (yolda ? ', yolda' : '') + (i === gemiYeri ? ', gemi' : ''));
     });
     $('hudBolum').textContent = (no + 1) + '/' + G.BOLUMLER.length;

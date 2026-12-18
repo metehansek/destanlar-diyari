@@ -254,8 +254,10 @@
 
   function ciz() {
     const tema = DALGALAR[Math.min(d.dalga, 2)].tema;
+    if(!DDArt.valley(ctx,W,H)){
     Cizim.gokyuzu(ctx, W, H, t, tema);
     Cizim.zemin(ctx, W, 392, H, t, tema);
+    }else{ctx.fillStyle=tema==='gece'?'#0d204990':tema==='aksam'?'#55213855':'#11204425';ctx.fillRect(0,0,W,H)}
     // eğitim çiti
     ctx.strokeStyle = 'rgba(80,50,20,.55)'; ctx.lineWidth = 4;
     for (let x = 330; x < W; x += 54) { ctx.beginPath(); ctx.moveTo(x, 396); ctx.lineTo(x, 380); ctx.stroke(); }
@@ -285,7 +287,7 @@
       const olcek = 0.82 + (a.y - 420) / 420;
       Cizim.alp(ctx, a.x, a.y, { olcek, t, kos: a.hareket, tunik: '#2f80ed', bork: '#1e3a8a', cekis: a.cekis, faz: a.faz });
     }
-    Cizim.alp(ctx, mete.x, mete.y, { olcek: 1.34, t, tunik: '#c0392b', bork: '#f1c40f', cekis: mete.cekis });
+    if(!DDArt.draw(ctx,8,mete.x,mete.y,95))Cizim.alp(ctx, mete.x, mete.y, { olcek: 1.34, t, tunik: '#c0392b', bork: '#f1c40f', cekis: mete.cekis });
     Cizim.bayrak(ctx, 48, 505, { renk: '#c0392b', yukseklik: 96, genislik: 46, t });
 
     // oklar

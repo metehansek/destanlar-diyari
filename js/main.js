@@ -59,10 +59,10 @@ document.querySelectorAll('.reveal').forEach(el => gozlemci.observe(el));
 
 /* ---------- 4) XP sayacı (localStorage) ---------- */
 const xpSayac = document.getElementById('xpSayac');
-function xpYukle() { return Number(localStorage.getItem('dd_xp') || 0); }
+function xpYukle() { try{return Number(localStorage.getItem('dd_xp') || 0)}catch{return 0} }
 function xpEkle(miktar) {
   const yeni = xpYukle() + miktar;
-  localStorage.setItem('dd_xp', yeni);
+  try{localStorage.setItem('dd_xp', yeni)}catch{}
   xpSayac.textContent = yeni;
 }
 xpSayac.textContent = xpYukle();
@@ -112,7 +112,7 @@ const ergenekon = {
     ],
   },
   son: {
-    metin: '🎉 Ergenekon\'dan çıktınız ve özgürlüğe kavuştunuz! Bu olay, "Nevruz" bayramı olarak ilkbaharda hâlâ kutlanır. Tebrikler, bölümü tamamladın!',
+    metin: '🎉 Ergenekon\'dan çıktınız ve özgürlüğe kavuştunuz! Bazı anlatılar bu çıkışı Nevruz ile ilişkilendirir. Farklı ülkelerde Nevruz, baharın gelişiyle kutlanır. Tebrikler, bölümü tamamladın!',
     secenekler: [{ yazi: '↺ Tekrar oyna', git: 'baslangic' }],
     bitis: true,
   },
@@ -143,3 +143,15 @@ function sahneGoster(id) {
 }
 sifirlaBtn.addEventListener('click', () => sahneGoster('baslangic'));
 sahneGoster('baslangic');
+
+// Keşif defteri kendi kaydını tutar.
+(() => {
+  const baslik = document.querySelector('#destanlar h2') || document.querySelector('#destanlar');
+  if (!baslik || document.getElementById('kesifGiris')) return;
+  const a = document.createElement('a');
+  a.id = 'kesifGiris';
+  a.href = 'kesif/index.html';
+  a.textContent = '✦ Keşif defteri · Hikâyeler, kaynaklar ve sınıf etkinlikleri →';
+  a.style.cssText = 'display:block;margin:1rem auto;padding:1rem;max-width:45rem;text-align:center;color:#152238;background:#ffca77;border-radius:16px;font-weight:bold';
+  if (baslik.tagName === 'H2') baslik.after(a); else baslik.prepend(a);
+})();

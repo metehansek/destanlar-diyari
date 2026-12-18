@@ -4,15 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Malazgirt Taktiği | Destanlar Diyarı</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: {
-      fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
-      colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tw.css">
+  
+  
+  
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .moral { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem; font-size: .82rem; font-weight: 700; }
@@ -24,7 +19,7 @@
     .olay-kutu p#olayBilgi { color: #7dd3fc; font-size: .88rem; margin-top: .35rem; }
     .pip { letter-spacing: .15em; color: var(--altin); }
   </style>
-</head>
+<link rel="stylesheet" href="../kesif/resim.css"></head>
 <body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
   <header class="oyun-ust"><div class="oyun-ust-ic">
     <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
@@ -35,7 +30,7 @@
   </div></header>
 
   <main class="oyun-sayfa">
-    <h1 class="oyun-baslik">⚔️ Malazgirt Taktiği</h1>
+    <h1 class="oyun-baslik"><span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:100%;--py:0%"></span>Malazgirt Taktiği</h1>
     <p class="oyun-alt">1071. Alp Arslan'ın hafif atlılarıyla ağır Bizans ordusunu yen. Doğru sırayla doğru taktiği seç!</p>
 
     <div class="oyun-hud">
@@ -58,6 +53,7 @@
   </main>
 
   <script src="../js/games/ortak.js"></script>
+  <script src="../js/games/resim.js"></script>
   <script src="../js/games/malazgirt-mantik.js"></script>
   <script src="../js/games/malazgirt.js"></script>
 </body>

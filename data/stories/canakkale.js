@@ -65,7 +65,7 @@ window.STORIES['canakkale'] = {
       baslik: '25 Nisan: Arıburnu',
       emoji: '🌅',
       metin:
-        'Denizden geçemeyenler bu kez karadan geliyor. 25 Nisan sabahı İngiliz, Avustralyalı, Yeni Zelandalı ve Fransız askerleri kıyılara çıkıyor. Sen artık piyadesin ve 57. Alay ile tepelere doğru yürüyorsun.',
+        'Denizden geçemeyenler bu kez karadan geliyor. 25 Nisan sabahı İngiliz, Avustralyalı, Yeni Zelandalı ve Fransız askerleri kıyılara çıkıyor. 19. Tümen Komutanı Yarbay Mustafa Kemal (Atatürk), Arıburnu savunmasında görev alıyor. Sen artık piyadesin ve 57. Alay ile tepelere doğru yürüyorsun.',
       bilgi: 'Yarbay Mustafa Kemal, 57. Alay\'ı kendi inisiyatifiyle ileri sürdü ve askerlerine şu emri verdi: "Ben size taarruzu emretmiyorum, ölmeyi emrediyorum." Alay, Arıburnu\'ndan ilerleyen kuvvetleri durdurdu.',
       secenekler: [
         { yazi: '🔥 Ön safta, tepeye doğru ilerle', git: 'siper', etki: { cesaret: 2 } },
@@ -91,7 +91,7 @@ window.STORIES['canakkale'] = {
       baslik: 'Anafartalar ve Conkbayırı',
       emoji: '⛰️',
       metin:
-        'Ağustos 1915. Yeni bir çıkarma daha yapılıyor. Albay Mustafa Kemal, Anafartalar Grubu komutanlığına getiriliyor. 10 Ağustos sabahı Conkbayırı\'nda büyük bir süngü hücumu hazırlanıyor.',
+        'Ağustos 1915. Yeni bir çıkarma daha yapılıyor. Albay Mustafa Kemal (Atatürk), Anafartalar Grubu komutanlığına getiriliyor. 10 Ağustos sabahı Conkbayırı\'nda büyük bir süngü hücumu hazırlanıyor.',
       bilgi: 'Conkbayırı\'nda bir şarapnel parçası Mustafa Kemal\'in göğsüne isabet etti; cebindeki saat parçalandı ve hayatını kurtardı.',
       secenekler: [
         { yazi: '🔥 İşaretle birlikte ileri atıl', git: 'veda', etki: { cesaret: 2 } },

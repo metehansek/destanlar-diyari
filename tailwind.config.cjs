@@ -1,0 +1,1 @@
+module.exports={content:['./index.html','./pages/*.html','./js/**/*.js','./data/stories/*.js'],theme:{extend:{fontFamily:{display:['Rubik','sans-serif'],body:['Nunito','sans-serif']},colors:{gece:'#0b0d1a',gece2:'#12162b',kok:'#1a1f3d',gokmavi:'#38bdf8',ates:'#ff6b35',altin:'#fbbf24',bozkurt:'#a78bfa',yesil:'#34d399'}}}};

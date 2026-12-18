@@ -56,6 +56,7 @@
       b.addEventListener('click', () => (q.tip === 'sira' ? sirala(i) : cevap(i)));
       el.sec.appendChild(b);
     });
+    el.joker.textContent=({kartal:"🦅 Kartal İpucu",at:"🐎 At İpucu"})[kahraman?.yoldas]||"🐺 Bozkurt İpucu";
     el.joker.disabled = !s.jokerVar || q.tip !== 'secim';
     kalan = sureSiniri(); kilit = false; durum = 'soru'; hud();
   }
@@ -97,15 +98,29 @@
       Parcacik.ekle(golgeX() + 30, YER - 40, 12, '#b07cff', 120, 0.7); Parcacik.yaz(golgeX() + 20, YER - 110, '😈', '#fff');
     }
     hud();
-    if (s.bitti) setTimeout(sonGoster, s.son === 'yakalandi' ? 1900 : 2600);
-    else { el.sonraki.textContent = 'Sonraki Soru ▶'; el.sonraki.classList.remove('gizli'); }
+    el.sonraki.textContent = s.bitti ? 'Sonucumu gör' : 'Sonraki Soru ▶';
+    el.sonraki.classList.remove('gizli');
+    el.acik.tabIndex = -1;
+    el.acik.focus();
   }
-  el.sonraki.addEventListener('click', () => { G.ilerle(s); soruGoster(); });
+  el.sonraki.addEventListener('click', () => {
+    if (durum !== 'cevap') return;
+    if (s.bitti) {
+      el.sonraki.classList.add('gizli');
+      sonGoster();
+      $('tekrarBtn').focus();
+      return;
+    }
+    G.ilerle(s);
+    soruGoster();
+    el.soru.tabIndex = -1;
+    el.soru.focus();
+  });
   el.joker.addEventListener('click', () => {
     const e = G.joker(s); if (!e) return;
     e.forEach((i) => { const b = el.sec.querySelector('[data-i="' + i + '"]'); if (b) { b.disabled = true; b.classList.add('elendi'); } });
     el.joker.disabled = true;    // soru başına bir ipucu
-    Parcacik.yaz(kurt.x, YER - 90, '🐺 İpucu!', '#7dd3fc');
+    Parcacik.yaz(kurt.x, YER - 90, 'İpucu!', '#7dd3fc');
   });
 
   function sonGoster() {
@@ -183,10 +198,12 @@
   }
 
   /* ---------- Çizim ---------- */
+  const klasik=DDArt.classic();
   function ciz() {
     ctx.save();
     if (sarsinti > 0) ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 6);
     const tema = s && s.sira >= 7 ? 'aksam' : 'gunduz';
+    if(!DDArt.valley(ctx,W,H)){
     Cizim.gokyuzu(ctx, W, H, t, tema);
     // uzak dağlar
     ctx.fillStyle = tema === 'aksam' ? '#4b3a6e' : '#6f8fb8';
@@ -194,18 +211,31 @@
     for (let x = 0; x <= W; x += 60) ctx.lineTo(x, YER - 90 - Math.abs(Math.sin(x * 0.011 + 1)) * 90);
     ctx.lineTo(W, YER - 20); ctx.closePath(); ctx.fill();
     Cizim.zemin(ctx, W, YER - 6, H, t, tema);
+    }else if(tema==='aksam'){ctx.fillStyle='#37255155';ctx.fillRect(0,0,W,H)}
     // yol izi
     ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 3; ctx.setLineDash([26, 22]);
     ctx.lineDashOffset = -t * 90; ctx.beginPath(); ctx.moveTo(0, YER + 38); ctx.lineTo(W, YER + 38); ctx.stroke(); ctx.setLineDash([]);
     // ağaç (ışık, ulaşıldığında parlar)
+    if(!klasik&&DDArt.sprite.naturalWidth){
+      ctx.save();
+      if(s.dogru>=7||zafer>0){ctx.shadowBlur=24;ctx.shadowColor='#ffe771'}
+      DDArt.draw(ctx,11,AGAC_X,YER+6,193);ctx.restore();
+      DDArt.draw(ctx,7,golge.x,YER+Math.sin(t*4)*5,81+golge.ofke*14);
+      const pet=DDArt.pet(kahraman),lift=z=>Math.sin(clamp(z,0,1)*Math.PI);
+      Cizim.golge(ctx,hero.x,YER+6,30,6);
+      DDArt.draw(ctx,DDArt.hero(kahraman),hero.x,YER+6-lift(hero.ziplama)*60,105);
+      DDArt.draw(ctx,pet,kurt.x,YER+13-lift(kurt.ziplama)*50-(pet===5?98:0),pet===6?76:59);
+    }else{
     Cizim.agac(ctx, AGAC_X, YER + 4, { olcek: 1.05, t, isik: zafer > 0 || (s.dogru >= 7) });
     // gölge (NPC)
     const gy = YER + 2 + Math.sin(t * 4) * 4;
     ctx.globalAlpha = 0.95; Cizim.hayalet(ctx, golge.x, gy, { olcek: 1 + golge.ofke * 0.25, t }); ctx.globalAlpha = 1;
     // Bozkurt
-    Cizim.kurt(ctx, kurt.x, YER + 8 - Math.sin(clamp(kurt.ziplama, 0, 1) * Math.PI) * 50, { olcek: 0.85, yon: 1, t, kos: hero.kos });
+    if(!klasik||!kahraman)Cizim.kurt(ctx, kurt.x, YER + 8 - Math.sin(clamp(kurt.ziplama, 0, 1) * Math.PI) * 50, { olcek: 0.85, yon: 1, t, kos: hero.kos });
     // kahraman
-    Cizim.alp(ctx, hero.x, YER + 6 - Math.sin(clamp(hero.ziplama, 0, 1) * Math.PI) * 60, { olcek: 1.35, yon: 1, t, kos: hero.kos, yay: true, tunik: kahraman ? DDKahraman.SECENEK.tunik[kahraman.tunik] : undefined, bork: kahraman ? DDKahraman.SECENEK.bork[kahraman.bork] : undefined });
+    if(klasik&&kahraman)DDKahraman.ciz(ctx,hero.x,YER+6-Math.sin(clamp(hero.ziplama,0,1)*Math.PI)*60,kahraman,t,.46);
+    else Cizim.alp(ctx, hero.x, YER + 6 - Math.sin(clamp(hero.ziplama, 0, 1) * Math.PI) * 60, { olcek: 1.35, yon: 1, t, kos: hero.kos, yay: true, tunik: kahraman ? DDKahraman.SECENEK.tunik[kahraman.tunik] : undefined, bork: kahraman ? DDKahraman.SECENEK.bork[kahraman.bork] : undefined });
+    }
     // ilerleme noktaları
     for (let i = 0; i < G.SORU_SAYISI; i++) {
       ctx.fillStyle = i < s.sira + (s.cevaplandi ? 1 : 0) ? '#fbbf24' : 'rgba(255,255,255,.35)';

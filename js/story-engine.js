@@ -26,7 +26,7 @@
   /* ---------- Depolama ---------- */
   const oku = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch (e) { return v; } };
   const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  const xpAl = () => Number(localStorage.getItem('dd_xp') || 0);
+  const xpAl = () => Number(oku('dd_xp', 0)) || 0;
   function xpEkle(n) {
     try { localStorage.setItem('dd_xp', xpAl() + n); } catch (e) {}
     el.xp.textContent = xpAl();
@@ -59,6 +59,13 @@
     document.title = story.baslik + ' | Destanlar Diyarı';
     el.baslik.textContent = story.emoji + ' ' + story.baslik;
 
+    const resimler = {'ergenekon': '<span aria-hidden="true" class="resim" style="--sheet:var(--destan);--px:0%;--py:0%"></span>', 'bozkurt': '<span aria-hidden="true" class="resim" style="--sheet:var(--destan);--px:100%;--py:0%"></span>', 'oguz-kagan': '<span aria-hidden="true" class="resim" style="--sheet:var(--destan);--px:0%;--py:50%"></span>', 'yaratilis': '<span aria-hidden="true" class="resim" style="--sheet:var(--destan);--px:100%;--py:50%"></span>', 'bogac-han': '<span aria-hidden="true" class="resim" style="--sheet:var(--destan);--px:0%;--py:100%"></span>', 'istanbul-fethi': '<span aria-hidden="true" class="resim" style="--sheet:var(--destan);--px:100%;--py:100%"></span>', 'canakkale': '<span aria-hidden="true" class="resim" style="--sheet:var(--tarih);--px:0%;--py:0%"></span>', 'kurtulus-savasi': '<span aria-hidden="true" class="resim" style="--sheet:var(--tarih);--px:100%;--py:0%"></span>', 'manas': '<span aria-hidden="true" class="resim" style="--sheet:var(--tarih);--px:0%;--py:50%"></span>', 'piri': '<span aria-hidden="true" class="resim" style="--sheet:var(--tarih);--px:100%;--py:50%"></span>', 'orhon': '<span aria-hidden="true" class="resim" style="--sheet:var(--tarih);--px:0%;--py:100%"></span>'};
+    if(resimler[id]) el.sahne.insertAdjacentHTML('afterbegin',resimler[id]);
+    const kaynak = document.createElement('a');
+    kaynak.href = '../kesif/index.html#' + id;
+    kaynak.textContent = 'Kaynak ve oyun uyarlaması ↗';
+    kaynak.style.cssText = 'display:block;color:#ffca77;text-decoration:underline;text-align:center;margin:.6rem';
+    el.baslik.after(kaynak);
     const kayitli = oku(KAYIT, null);
     if (kayitli && story.sahneler[kayitli.sahne] && !story.sahneler[kayitli.sahne].bitis) {
       durum = kayitli;

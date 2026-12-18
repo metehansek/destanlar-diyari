@@ -1,0 +1,89 @@
+# İller · 3.8
+
+81 ilde 268 fotoğraflı kart var. Bu seçki bütün tescilli yapıları ya da müzelerdeki tüm eserleri kapsamaz. Bir ildeki kart sayısı o ilin tarihî zenginliğinin ölçüsü değildir.
+
+Karttaki bilgi bağlantısı ilgili müze, kamu kurumu, ansiklopedi veya haber sayfasını açar. Bazı bağlantılar ilin veya ilçenin genel maddesine gider. Fotoğrafa dokunarak Wikimedia Commons kaydını, çekim bilgilerini ve kullanım koşullarını inceleyebilirsiniz. Fotoğraflar WebP biçimine dönüştürüldü ve boyutları küçültüldü. Fotoğraflar geçmiş yıllara ait olabilir. Kartlar güncel ziyaret veya hasar durumu garantisi vermez.
+
+## İl listesi
+
+- **Adana (5)** Taşköprü, Varda Köprüsü, Adana Ulu Camii, Büyük Saat, Millî Mensucat Fabrikası
+- **Adıyaman (3)** Nemrut Dağı’ndaki heykeller, Cendere Köprüsü, Arsameia
+- **Afyonkarahisar (4)** Afyonkarahisar Kalesi, Afyonkarahisar Ulu Camii, Ayazini Kaya Kilisesi, Afyonkarahisar Müzesi
+- **Ağrı (3)** İshak Paşa Sarayı, Doğubayazıt Kalesi, Eski Bayezid Camii
+- **Aksaray (5)** Selime Katedrali, Aksaray Ulu Camii, Sultan Hanı, Aksaray Müzesi, Aşıklı Höyük
+- **Amasya (4)** Kral Kaya Mezarları, Amasya Kalesi, Burmalı Minare Camii, II. Bayezid Külliyesi
+- **Ankara (7)** Anıtkabir, Ankara Kalesi, Hacı Bayram Camii, Augustus ve Roma Tapınağı, Anadolu Medeniyetleri Müzesi, Birinci Meclis Binası, İkinci Meclis Binası
+- **Antalya (9)** Aspendos Tiyatrosu, Perge, Hadrian Kapısı, Alanya Kalesi, Myra Tiyatrosu, Patara, Phaselis, Side Apollon Tapınağı, Aziz Nikolaos Kilisesi
+- **Ardahan (2)** Ardahan Kalesi, Şeytan Kalesi
+- **Artvin (2)** İşhan Manastırı, Barhal Kilisesi
+- **Aydın (5)** Afrodisias, Didyma Apollon Tapınağı, Milet, Nysa Antik Kenti, Alabanda
+- **Balıkesir (4)** Antandros, Kyzikos, Zağnos Paşa Camii, Kuva-yı Milliye Müzesi
+- **Bartın (3)** Amasra Kalesi, Kuşkayası Yol Anıtı, Kemere Köprüsü
+- **Batman (2)** Zeynel Bey Türbesi, Er-Rızk Camii Minaresi
+- **Bayburt (2)** Bayburt Kalesi, Baksı Müzesi
+- **Bilecik (3)** Ertuğrul Gazi Türbesi, Şeyh Edebali Türbesi, Bilecik Saat Kulesi
+- **Bingöl (2)** Kiğı Balaban Bey Camii, 33 Şehit Anıtı
+- **Bitlis (3)** Ahlat Selçuklu Mezarlığı, Bitlis Kalesi, İhlasiye Medresesi
+- **Bolu (2)** Bolu Müzesi, Akşemseddin Türbesi
+- **Burdur (3)** Sagalassos Antoninler Çeşmesi, Kibyra Odeionu, Kremna
+- **Bursa (3)** Bursa Ulu Camii, Yeşil Türbe, Koza Han
+- **Çanakkale (5)** Çanakkale Şehitleri Abidesi, Troya, Assos, Alexandria Troas, Troya Müzesi
+- **Çankırı (2)** Çankırı Müzesi, Taş Mescit
+- **Çorum (3)** Hattuşa Aslanlı Kapı, Alacahöyük Sfenksli Kapı, Yazılıkaya Açık Hava Tapınağı
+- **Denizli (4)** Hierapolis Tiyatrosu, Laodikeia, Tripolis, Denizli Atatürk ve Etnografya Müzesi
+- **Diyarbakır (3)** Diyarbakır Surları, Malabadi Köprüsü, Diyarbakır Ulu Camii
+- **Düzce (2)** Konuralp Müzesi, Prusias ad Hypium
+- **Edirne (4)** Selimiye Camii, Meriç Köprüsü, Üç Şerefeli Camii, Lozan Anıtı
+- **Elazığ (3)** Harput Kalesi, Harput Ulu Camii, Harput Kurşunlu Camii
+- **Erzincan (3)** Kemah Kalesi, Altıntepe, Mama Hatun Türbesi
+- **Erzurum (3)** Çifte Minareli Medrese, Yakutiye Medresesi, Üç Kümbetler
+- **Eskişehir (2)** Odunpazarı Evleri, Midas Anıtı
+- **Gaziantep (3)** Gaziantep Kalesi, Zeugma, Bakırcılar Çarşısı
+- **Giresun (4)** Giresun Kalesi, Tirebolu Kalesi, Şebinkarahisar Kalesi, Gogora Kilisesi
+- **Gümüşhane (2)** Santa Harabeleri, Süleymaniye Mahallesi’nin tarihî evleri
+- **Hakkâri (2)** Meydan Medresesi, Gündeş Ağit Kilisesi
+- **Hatay (3)** Saint Pierre Kilisesi, Titus Tüneli, Habib-i Neccar Camii
+- **Iğdır (2)** Iğdır Kervansarayı, Iğdır Anıt ve Müzesi
+- **Isparta (4)** Eğirdir Kalesi, Pisidia Antiokheia’sı, Dündar Bey Medresesi, Adada Antik Kenti
+- **İstanbul (9)** Ayasofya, Galata Kulesi, Topkapı Sarayı, Yerebatan Sarnıcı, Dolmabahçe Sarayı, Kız Kulesi, Rumeli Hisarı, İstanbul Arkeoloji Müzeleri, İbrahim Paşa Sarayı
+- **İzmir (6)** Efes Celsus Kütüphanesi, İzmir Saat Kulesi, Bergama Akropolü, Efes Müzesi, Aziz Yuhanna Bazilikası, İzmir Atatürk Müzesi
+- **Kahramanmaraş (2)** Kahramanmaraş Kalesi, Kahramanmaraş Ulu Camii
+- **Karabük (3)** Safranbolu Evleri, Safranbolu Saat Kulesi, Cinci Han
+- **Karaman (4)** Karaman Kalesi, Binbirkilise, Hatuniye Medresesi, Karaman Müzesi
+- **Kars (2)** Ani Katedrali, Kars Kalesi
+- **Kastamonu (4)** Kastamonu Kalesi, Nasrullah Camii, Kastamonu Saat Kulesi, Kastamonu Arkeoloji Müzesi
+- **Kayseri (4)** Kayseri Kalesi, Döner Kümbet, Kayseri Arkeoloji Müzesi’ndeki sfenks, Hunat Hatun Külliyesi
+- **Kırıkkale (2)** Çeşnigir Köprüsü, Hasandede Heykeli
+- **Kırklareli (3)** Vize Ayasofyası, Eski Belediye Binası, Vize Antik Tiyatrosu
+- **Kırşehir (3)** Cacabey Medresesi, Kaman Kalehöyük, Ahi Evran Camii ve Türbesi
+- **Kilis (2)** Tekke Camii, Tekke Camii’nin taş mihrabı
+- **Kocaeli (3)** İzmit Saat Kulesi, Eskihisar Kalesi, İzmit Kasr-ı Hümayunu
+- **Konya (4)** Çatalhöyük, Mevlânâ Dergâhı, İnce Minareli Medrese, Karatay Medresesi
+- **Kütahya (2)** Aizanoi Zeus Tapınağı, Kütahya Kalesi
+- **Malatya (2)** Arslantepe aslanlarının kopyaları, Arslantepe Höyüğü ve kabartmaları
+- **Manisa (4)** Sardes Artemis Tapınağı, Manisa Ulu Camii, Muradiye Camii, Aigai
+- **Mardin (4)** Kasımiye Medresesi, Deyrulzafaran Manastırı, Dara Antik Kenti, Mardin Müzesi
+- **Mersin (4)** Mamure Kalesi, Kızkalesi, Soli Pompeiopolis, Korykos Kara Kalesi
+- **Muğla (4)** Bodrum Kalesi, Kaunos Kaya Mezarları, Knidos, Bodrum Antik Tiyatrosu
+- **Muş (3)** Tarihî Murat Köprüsü, Muş Ulu Camii, Alaeddin Bey Camii
+- **Nevşehir (3)** Göreme Açık Hava Müzesi, Derinkuyu Yeraltı Şehri, Kaymaklı Yeraltı Şehri
+- **Niğde (3)** Niğde Kalesi ve Saat Kulesi, Gümüşler Manastırı, Tyana Su Kemerleri
+- **Ordu (2)** Yason Kilisesi, Taşbaşı Kilisesi
+- **Osmaniye (2)** Kastabala ve Bodrum Kalesi, Karatepe-Aslantaş
+- **Rize (3)** Rize Kalesi, Zilkale, Rize Müzesi
+- **Sakarya (3)** Justinianus Köprüsü, II. Bayezid Köprüsü, Sakarya Müzesi
+- **Samsun (3)** Onur Anıtı, Amisos Tepesi’ndeki mezar odaları, Bandırma Gemi Müzesi
+- **Siirt (2)** İsmail Fakirullah Türbesi, Siirt Ulu Camii
+- **Sinop (4)** Tarihî Sinop Cezaevi, Sinop Kalesi, Balatlar Yapı Topluluğu, Sinop Arkeoloji Müzesi
+- **Sivas (3)** Divriği Ulu Camii ve Darüşşifası, Sivas Çifte Minareli Medresesi, Sivas Arkeoloji Müzesi
+- **Şanlıurfa (5)** Göbeklitepe, Harran Kümbet Evleri, Karahantepe, Balıklıgöl Heykeli, Şanlıurfa Kalesi
+- **Şırnak (3)** Cizre Kalesi, Cizre Ulu Camii, Kırmızı Medrese
+- **Tekirdağ (2)** Rákóczi Müzesi, Tekirdağ Arkeoloji ve Etnografya Müzesi
+- **Tokat (4)** Tokat Taşhan, Tokat Kalesi, Tokat Gök Medrese, Arastalı Bedesten
+- **Trabzon (5)** Trabzon Ayasofyası, Sümela Manastırı, Trabzon Surları, Küçük Ayvasıl Kilisesi, Trabzon Atatürk Köşkü
+- **Tunceli (2)** Pertek Kalesi, Tunceli Müzesi
+- **Uşak (2)** Blaundos, Clandıras Köprüsü
+- **Van (4)** Van Kalesi, Akdamar Kilisesi, Hoşap Kalesi, Çavuştepe Kalesi
+- **Yalova (2)** Yürüyen Köşk, Termal Atatürk Köşkü
+- **Yozgat (4)** Yozgat Saat Kulesi, Çapanoğlu Camii, Kerkenes, Nizamoğlu Konağı
+- **Zonguldak (3)** Filyos Kalesi, Halil Paşa Konağı, Cehennemağzı Mağaraları

@@ -4,15 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oyunlar ve Testler | Destanlar Diyarı</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: {
-      fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
-      colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tw.css">
+  
+  
+  
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .oyun-liste { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); margin-top: 1.5rem; }
@@ -22,45 +17,49 @@
     .merkez-kart .durum { position: relative; margin-top: .8rem; font-size: .85rem; color: var(--altin); font-weight: 700; }
     .merkez-kart .git { position: relative; display: inline-block; margin-top: .8rem; font-weight: 800; }
   </style>
-</head>
+<link rel="stylesheet" href="../kesif/resim.css"></head>
 <body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
   <header class="oyun-ust"><div class="oyun-ust-ic">
     <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
     <span class="xp-rozet">⭐ <b id="xpSayac">0</b> XP</span>
   </div></header>
   <main class="oyun-sayfa">
-    <h1 class="oyun-baslik">🎮 Oyunlar ve Testler</h1>
+    <h1 class="oyun-baslik">🎮 Oyunlar ve Testler</h1><p id="profileName" style="color:#ffd181;text-align:center"></p>
     <p class="oyun-alt">Beş oyun: refleks, strateji, bilgi, bulmaca ve dikkat. Her oyunun bir sonu var: kazan, rozet topla!</p>
     <div class="oyun-liste">
       <a class="merkez-kart" href="okcu.html" style="--renk:#ff6b35">
-        <div class="ikon">🏹</div><h2>Mete Han'ın Okçuları</h2>
+        <span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:0%;--py:0%"></span><h2>Mete Han'ın Okçuları</h2>
         <p>Atlı ve yaya hedefleri vur. 3 dalga sürer, sonunda rütben belirlenir.</p>
         <div class="durum" id="durumOkcu"></div><span class="git">Oyna →</span>
       </a>
       <a class="merkez-kart" href="malazgirt.html" style="--renk:#38bdf8">
-        <div class="ikon">⚔️</div><h2>Malazgirt Taktiği</h2>
+        <span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:100%;--py:0%"></span><h2>Malazgirt Taktiği</h2>
         <p>Alp Arslan'sın! Taktik kartlarıyla birliklerini yönet. En çok 7 turda savaş biter, 5 farklı son var.</p>
         <div class="durum" id="durumMalazgirt"></div><span class="git">Oyna →</span>
       </a>
       <a class="merkez-kart" href="destan-avi.html" style="--renk:#fbbf24">
-        <div class="ikon">🎯</div><h2>Destan Avı</h2>
+        <span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:0%;--py:50%"></span><h2>Destan Avı</h2>
         <p>10 soruluk bilgi yarışması. Doğru bil, Destan Ağacı'na koş; yanlışta gölge yetişir!</p>
         <div class="durum" id="durumAvi"></div><span class="git">Oyna →</span>
       </a>
       <a class="merkez-kart" href="gemiler.html" style="--renk:#34d399">
-        <div class="ikon">⛵</div><h2>Gemiler Karadan</h2>
+        <span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:100%;--py:50%"></span><h2>Gemiler Karadan</h2>
         <p>1453'te gemileri Haliç'e indir! Kızak yolunu döşe, yağları topla. 3 bulmaca bölümü.</p>
         <div class="durum" id="durumGemiler"></div><span class="git">Oyna →</span>
       </a>
       <a class="merkez-kart" href="nusret.html" style="--renk:#a78bfa">
-        <div class="ikon">🌙</div><h2>Nusret'in Gecesi</h2>
+        <span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:0%;--py:100%"></span><h2>Nusret'in Gecesi</h2>
         <p>Projektörlere yakalanmadan mayınları bırak ve geri dön. 3 gece görevi.</p>
         <div class="durum" id="durumNusret"></div><span class="git">Oyna →</span>
+      </a>
+      <a class="merkez-kart" href="../kesif/index.html#eser-avcisi" style="--renk:#ffc369">
+        <img class="resim avCover" src="../foto/4a.webp" alt="İshak Paşa Sarayı"><h2>Tarihî Eser Avcısı</h2>
+        <p>Fotoğraftaki eseri tanı veya adı verilen eserin fotoğrafını seç.</p><span class="git">Oyna →</span>
       </a>
     </div>
     <p class="oyun-alt" style="margin-top:2rem"><a href="studyo.html" class="btn-cerceve">🛡️ Kahramanını Tasarla</a> <a href="../index.html" class="btn-cerceve">🏠 Ana Sayfa</a></p>
   </main>
-  <script src="../js/games/ortak.js"></script>
+  <script src="../js/games/profil.js"></script><script src="../js/games/ortak.js"></script>
   <script>
     DD.xpGoster();
     const rozet = DD.oku('dd_badges', []);
@@ -76,5 +75,5 @@
     const ra = DD.oku('dd_rekor_destan-avi', 0);
     document.getElementById('durumAvi').textContent = ra ? '🏅 Rekor: ' + ra + ' puan' : 'Henüz oynanmadı';
   </script>
-</body>
+<script>function refreshLabel(){DDProfile.label(document.getElementById('profileName'))}refreshLabel();window.addEventListener('pageshow',refreshLabel)</script></body>
 </html>

@@ -27,7 +27,7 @@ window.STORIES.yaratilis = {
       emoji: '🌊',
       metin:
         'Başlangıçta ne yer vardı ne gök, ne ay ne güneş. Yalnızca uçsuz bucaksız, karanlık bir su... Sen, Kayra Han\'ın yanında doğan küçük bir kıvılcımsın. Kayra Han suların üstünde süzülüyor; yanındaki Ak Ana\'nın sevgisi karanlığı yumuşatıyor. Kayra Han sana dönüp soruyor: "Bu karanlıktan bir dünya çıkarmak için ne yapalım?"',
-      bilgi: 'Altay anlatılarında Kayra Han, yaratıcı ve her şeyin başındaki yüce varlıktır. Bazı anlatılarda Ak Ana ile birlikte anılır.',
+      bilgi: 'Bu oyun farklı anlatılardan esinlenir. Burada Ak Ana ile Kayra Han birlikte. Verbitskiy’nin derlediği bir Altay anlatısında ise Ak Ana, Ülgen’e yol gösterir. <a href="https://dergipark.org.tr/tr/download/article-file/383601#page=6" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Kaynağı incele (PDF)</a>',
       secenekler: [
         { yazi: '🔍 "Bu suyun altında ne var?" diye sor', git: 'toprak', etki: { merak: 2 } },
         { yazi: '✨ "Önce ışık yaratalım!" de', git: 'toprak', etki: { yaraticilik: 2 } },
@@ -77,8 +77,8 @@ window.STORIES.yaratilis = {
       baslik: 'İlk İnsan',
       emoji: '🧑',
       metin:
-        'Kayra Han ilk insanı yaratıyor. Anlatılarda ona Ay Atam denir. İlk insan gözlerini açıyor, çevresine bakıyor. Kayra Han senden ona bir armağan vermeni istiyor.',
-      bilgi: 'Altay anlatılarında Ay Atam, ilk insan olarak geçer. Adındaki "Ay", ışığı ve yeniden doğmayı simgeler.',
+        'Kayra Han ilk insanı yaratıyor. Bu oyunda ona Ay Atam diyoruz. İlk insan gözlerini açıyor, çevresine bakıyor. Kayra Han senden ona bir armağan vermeni istiyor.',
+      bilgi: 'Bu sahne bir uyarlama. Sen ilk insana bir şey öğretebilseydin neyi seçerdin?',
       secenekler: [
         { yazi: '🔍 Ona sonsuz bir merak ver', git: 'erlik', etki: { merak: 2 } },
         { yazi: '🎨 Ona yaratıcı eller ver', git: 'erlik', etki: { yaraticilik: 2 } },

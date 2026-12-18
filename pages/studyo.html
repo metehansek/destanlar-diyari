@@ -4,15 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kahraman Stüdyosu | Destanlar Diyarı</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: {
-      fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
-      colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tw.css">
+  
+  
+  
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .studyo-ana { display: grid; gap: 1.2rem; grid-template-columns: minmax(0, 480px) 1fr; align-items: start; margin-top: 1rem; }
@@ -36,7 +31,7 @@
     .eylem .btn-cerceve { background: transparent; color: #e2e8f0; cursor: pointer; font: inherit; }
     .gizlilik { font-size: .8rem; color: #94a3b8; }
   </style>
-</head>
+<link rel="stylesheet" href="../kesif/resim.css"></head>
 <body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
   <header class="oyun-ust"><div class="oyun-ust-ic">
     <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
@@ -47,17 +42,17 @@
   </div></header>
 
   <main class="oyun-sayfa">
-    <h1 class="oyun-baslik">🛡️ Kahraman Stüdyosu</h1>
-    <p class="oyun-alt">Kendi destan kahramanını yarat: sınıfını, kıyafetini ve yol arkadaşını seç. Kahramanın Destan Avı'nda seninle koşar!</p>
+    <h1 class="oyun-baslik"><span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:100%;--py:100%"></span>Kahraman Stüdyosu</h1>
+    <p class="oyun-alt">Kendi destan kahramanını yarat: sınıfını, kıyafetini ve yol arkadaşını seç. Resimli görünümde sınıfını ve yoldaşını seç. Renklerini değiştirmek için klasik görünüme geç.</p>
 
     <div class="studyo-ana">
       <div class="onizleme">
         <canvas id="kahramanCanvas" aria-label="Kahraman önizlemesi"></canvas>
-        <div class="kimlik"><b id="kartAd">Börte</b><span id="kartSinif">⚔️ Alp</span></div>
+        <button type="button" id="artSwitch" class="btn-cerceve"></button><div class="kimlik"><b id="kartAd">Börte</b><span id="kartSinif">⚔️ Alp</span></div>
       </div>
 
       <div class="panel-kutu">
-        <div class="grup"><h3>Adın</h3><input id="adGiris" maxlength="16" autocomplete="off" aria-label="Kahraman adı" placeholder="Kahramanının adı" /></div>
+        <div class="grup"><h3>Kahramanının takma adı</h3><small>Gerçek adını yazma.</small><input id="adGiris" maxlength="16" autocomplete="off" aria-label="Kahraman adı" placeholder="Kahramanının adı" /></div>
         <div class="grup"><h3>Sınıf</h3><div class="satir" id="sinifSec"></div><p id="sinifBilgi" class="gizlilik" style="margin-top:.5rem"></p></div>
         <div class="grup"><h3>Yol arkadaşı</h3><div class="satir" id="yoldasSec"></div></div>
         <div class="grup"><h3>Ten rengi</h3><div class="satir" id="tenSec"></div></div>
@@ -65,7 +60,7 @@
         <div class="grup"><h3>Kıyafet rengi</h3><div class="satir" id="tunikSec"></div></div>
         <div class="grup"><h3>Başlık rengi</h3><div class="satir" id="borkSec"></div></div>
         <div class="grup"><h3>Sancak rengi</h3><div class="satir" id="sancakSec"></div></div>
-        <div class="eylem">
+        <div class="eylem"><a href="destan-avi.html" class="btn-cerceve">Destan Avı →</a>
           <button id="kaydetBtn" class="btn-ates" type="button">💾 Kaydet</button>
           <button id="rastgeleBtn" class="btn-cerceve" type="button">🎲 Rastgele</button>
           <button id="indirBtn" class="btn-cerceve" type="button">🖼️ Resmi İndir</button>
@@ -76,7 +71,8 @@
     </div>
   </main>
 
-  <script src="../js/games/ortak.js"></script>
+  <script src="../js/games/profil.js"></script><script src="../js/games/ortak.js"></script>
+  <script src="../js/games/resim.js"></script>
   <script src="../js/games/studyo.js"></script>
 </body>
 </html>

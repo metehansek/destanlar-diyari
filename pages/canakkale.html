@@ -4,15 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Çanakkale 1915 | Destanlar Diyarı</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: {
-      fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
-      colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tw.css">
+  
+  
+  
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .zaman { list-style: none; margin: 1.5rem auto; padding: 0; max-width: 44rem; display: grid; gap: .7rem; }
@@ -23,8 +18,13 @@
     .oyun-govde .zaman p { margin-top: .6rem; color: #cbd5e1; line-height: 1.6; }
     .dugmeler { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
     .oyun-govde .oyun-alt { margin: .4rem auto 1rem; }
+  #konu-testi:not([hidden]) { display:grid; gap:.85rem; padding:1.2rem; margin:1rem auto; max-width:44rem; background:#172036; color:#f8fafc; border:1px solid #51607a; border-radius:1rem; line-height:1.55; scroll-margin-top:5rem; }
+    #konu-testi h2 { color:#fbbf24; font-weight:800; font-size:1.2rem; }
+    #konu-testi button { white-space:normal; min-height:44px; height:auto; }
+    #konu-testi button:disabled { opacity:.65; cursor:default; }
+    #konu-testi :focus-visible { outline:3px solid #fbbf24; outline-offset:3px; }
   </style>
-</head>
+<link rel="stylesheet" href="../kesif/resim.css"></head>
 <body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
   <header class="oyun-ust"><div class="oyun-ust-ic">
     <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
@@ -32,12 +32,12 @@
   </div></header>
 
   <main class="oyun-sayfa">
-    <h1 class="oyun-baslik">⚓ Çanakkale 1915</h1>
-    <p class="oyun-alt">Önemli olayları sırayla keşfet: başlıklara dokun, ne olduğunu oku. Sonra hikayede yerini al.</p>
+    <h1 class="oyun-baslik"><span aria-hidden="true" class="resim" style="--sheet:var(--tarih);--px:0%;--py:0%"></span>Çanakkale 1915</h1>
+    <p class="oyun-alt">Önemli olayları sırayla keşfet: başlıklara dokun, ne olduğunu oku. Sonra hikâyede yerini al.</p>
     <div class="dugmeler">
-      <a class="btn-ates" href="hikaye.html?id=canakkale">📖 Hikayeyi Oyna</a>
+      <a class="btn-ates" href="hikaye.html?id=canakkale">📖 Hikâyeyi Oyna</a>
       <a class="btn-cerceve" href="nusret.html">🌙 Nusret'in Gecesi</a>
-      <a class="btn-cerceve" href="destan-avi.html">🎯 Bilgini Sına</a>
+      <a class="btn-cerceve" id="konu-baslat" href="destan-avi.html">🎯 Genel yarışma</a>
     </div>
 
     <ol class="zaman">
@@ -45,12 +45,18 @@
       <li><details><summary><time>19 Şubat 1915</time>💣 Büyük deniz saldırıları başlıyor</summary><p>Müttefik donanması Boğaz'ı geçip İstanbul'a ulaşmak için giriş tabyalarına saldırdı.</p></details></li>
       <li><details><summary><time>7–8 Mart 1915</time>🌙 Nusret mayın döküyor</summary><p>Nusret mayın gemisi Erenköy Koyu'na gece gizlice 26 mayın döktü.</p></details></li>
       <li><details><summary><time>18 Mart 1915</time>⚓ Deniz Zaferi</summary><p>Bouvet, Irresistible ve Ocean zırhlıları battı. Donanma Boğaz'ı geçemedi. Bu gün her yıl Çanakkale Deniz Zaferi ve Şehitleri Anma Günü olarak anılır.</p></details></li>
-      <li><details><summary><time>25 Nisan 1915</time>🌅 Kara çıkarmaları</summary><p>Müttefik askerleri Seddülbahir ve Arıburnu kıyılarına çıktı. Yarbay Mustafa Kemal komutasındaki birlikler, başta 57. Alay, Arıburnu'ndan ilerleyişi durdurdu.</p></details></li>
+      <li><details><summary><time>25 Nisan 1915</time>🌅 Kara çıkarmaları</summary><p>Müttefik askerleri Seddülbahir ve Arıburnu kıyılarına çıktı. 19. Tümen Komutanı Yarbay Mustafa Kemal (Atatürk) komutasındaki birlikler, başta 57. Alay, Arıburnu'ndan ilerleyişi durdurdu.</p></details></li>
       <li><details><summary><time>6–10 Ağustos 1915</time>⛰️ Anafartalar ve Conkbayırı</summary><p>Yeni bir çıkarma yapıldı. Anafartalar Grubu'nun başına geçen Albay Mustafa Kemal, 9 Ağustos'ta Anafartalar'da, 10 Ağustos'ta Conkbayırı'nda taarruzu yönetti.</p></details></li>
       <li><details><summary><time>19–20 Aralık 1915</time>🌫️ İlk tahliye</summary><p>Müttefikler Arıburnu ve Anafartalar bölgelerinden sessizce çekildi.</p></details></li>
-      <li><details><summary><time>8–9 Ocak 1916</time>🕊️ Savaş sona eriyor</summary><p>Seddülbahir de boşaltıldı. Gelibolu Yarımadası'ndaki kara savaşı bitti. İki taraf da çok büyük kayıplar verdi.</p></details></li>
+      <li><details><summary><time>8–9 Ocak 1916</time>🕊️ Gelibolu’daki kara muharebeleri sona eriyor</summary><p>Seddülbahir de boşaltıldı. Gelibolu Yarımadası'ndaki kara savaşı bitti. İki taraf da çok büyük kayıplar verdi.</p></details></li>
     </ol>
+    <section id="konu-testi" hidden aria-label="Zaman dedektifi"></section>
+    <div class="dugmeler">
+      <a class="btn-cerceve" href="destan-avi.html">Genel yarışma</a>
+      <a class="btn-cerceve" href="https://ataturkansiklopedisi.gov.tr/bilgi/canakkale-cephesinde-mustafa-kemal-ataturk/?pdf=5434#page=2" target="_blank" rel="noopener noreferrer">📚 Atatürk Araştırma Merkezi · Çanakkale Cephesi’nde Mustafa Kemal ↗</a>
+    </div>
   </main>
+  <script src="../js/konu-testi.js"></script>
   <script src="../js/games/ortak.js"></script>
   <script>DD.xpGoster();</script>
 </body>

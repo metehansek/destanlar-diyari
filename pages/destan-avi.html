@@ -4,15 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Destan Avı | Destanlar Diyarı</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: {
-      fontFamily: { display: ['Rubik', 'sans-serif'], body: ['Nunito', 'sans-serif'] },
-      colors: { gece: '#0b0d1a', altin: '#fbbf24', ates: '#ff6b35' } } } };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tw.css">
+  
+  
+  
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .soru-alan { display: grid; gap: .7rem; margin-top: 1rem; }
@@ -34,7 +29,7 @@
     .jok { font: inherit; cursor: pointer; padding: .35rem .9rem; border-radius: 999px; color: #e2e8f0; background: rgba(125,211,252,.12); border: 1px solid rgba(125,211,252,.4); }
     .jok:disabled { opacity: .4; cursor: not-allowed; }
   </style>
-</head>
+<link rel="stylesheet" href="../kesif/resim.css"></head>
 <body class="oyun-govde bg-gece text-slate-200 font-body antialiased min-h-screen">
   <header class="oyun-ust"><div class="oyun-ust-ic">
     <a href="../index.html" class="oyun-logo">🐺 Destanlar Diyarı</a>
@@ -45,7 +40,7 @@
   </div></header>
 
   <main class="oyun-sayfa">
-    <h1 class="oyun-baslik">🎯 Destan Avı</h1>
+    <h1 class="oyun-baslik"><span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:0%;--py:50%"></span>Destan Avı</h1><p id="profileName" style="color:#ffd181;text-align:center"></p>
     <p class="oyun-alt">Bilgi yarışması: doğru bildikçe kahramanın Destan Ağacı'na koşar, yanlışta Erlik'in gölgesi yaklaşır.</p>
 
     <div class="oyun-hud">
@@ -69,9 +64,10 @@
     </div>
   </main>
 
-  <script src="../js/games/ortak.js"></script>
+  <script src="../js/games/profil.js"></script><script src="../js/games/ortak.js"></script>
+  <script src="../js/games/resim.js"></script>
   <script src="../js/games/studyo.js"></script>
   <script src="../js/games/destan-avi-mantik.js"></script>
   <script src="../js/games/destan-avi.js"></script>
-</body>
+<script>function refreshLabel(){DDProfile.label(document.getElementById('profileName'))}refreshLabel();window.addEventListener('pageshow',refreshLabel)</script></body>
 </html>

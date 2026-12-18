@@ -79,7 +79,7 @@ window.STORIES['kurtulus-savasi'] = {
       emoji: '🏛️',
       metin:
         '23 Nisan 1920. İstanbul fiilen işgal altında. Sen Ankara\'da Türkiye Büyük Millet Meclisi\'ni açıyorsun. Egemenliğin kimde olacağı büyük bir sorudur. Meclis\'i nasıl güçlendireceksin?',
-      bilgi: 'Türkiye Büyük Millet Meclisi 23 Nisan 1920\'de Ankara\'da açıldı. Bu gün, dünyada ilk kez bir ülke tarafından çocuklara armağan edilen Ulusal Egemenlik ve Çocuk Bayramı olarak kutlanır.',
+      bilgi: 'Türkiye Büyük Millet Meclisi 23 Nisan 1920\'de Ankara\'da açıldı. Bugün 23 Nisan’ı Ulusal Egemenlik ve Çocuk Bayramı olarak kutluyoruz.',
       secenekler: [
         { yazi: '🗳️ Egemenliğin kayıtsız şartsız milletin olduğu ilkesini Meclis\'e benimset', git: 'ordu', etki: { birlik: 2 }, bayrak: 'meclis' },
         { yazi: '🏗️ Önce ülkedeki bütün direniş gruplarını tek çatı altında topla', git: 'ordu', etki: { strateji: 2 } },

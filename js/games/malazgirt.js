@@ -299,6 +299,7 @@
       const o = offs[k], ox = o[0] * c - o[1] * sn, oy = o[0] * sn + o[1] * c;
       atliUstten(u.x + ox, u.y + oy, u.yon, k % 2 ? '#8b5a2b' : '#6b4423', '#1fa6a6', 1.05, u.hareket, k);
     }
+    if(i===0)DDArt.draw(ctx,9,u.x,u.y+12,51,Math.cos(u.yon)<0);
     // sancak
     const fx = u.x - 8 * c, fy = u.y - 8 * sn - 24;
     ctx.strokeStyle = '#5b3a1c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(fx, fy + 22); ctx.lineTo(fx, fy - 8); ctx.stroke();
@@ -312,6 +313,7 @@
       const jx = Math.sin(t * 2 + k) * (u.hareket ? 1.8 : 0.6);
       askerUstten(u.x + (col - 1.5) * 16 + jx, u.y + (row - 1) * 18, u.yon + Math.PI * 0 + (u.dag ? 0.2 : 0), 1.0, i === 0 && col === 1 && row === 1);
     }
+    if(i===0)DDArt.draw(ctx,10,u.x,u.y+12,51,true);
     const fx = u.x + 8, fy = u.y - 34;
     ctx.strokeStyle = '#5b3a1c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(fx, fy + 22); ctx.lineTo(fx, fy - 8); ctx.stroke();
     ctx.fillStyle = '#8e1f3a'; ctx.beginPath(); ctx.moveTo(fx, fy - 8); for (let j = 0; j <= 6; j++) ctx.lineTo(fx - 20 * j / 6, fy - 8 + Math.sin(t * 6 + j) * 2); for (let j = 6; j >= 0; j--) ctx.lineTo(fx - 20 * j / 6, fy + 4 + Math.sin(t * 6 + j) * 2); ctx.closePath(); ctx.fill();

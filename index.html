@@ -6,37 +6,15 @@
   <title>Destanlar Diyarı | Türk Mitolojisi ve Tarihi Macerası</title>
   <meta name="description" content="Türk mitolojisini, destanlarını ve tarihini interaktif hikayeler, oyunlar ve yarışmalarla keşfet." />
 
-  <!-- Tailwind (CDN: prototip için ideal, yayına çıkarken derlenmiş sürüme geçilir) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Rubik', 'sans-serif'],
-            body: ['Nunito', 'sans-serif'],
-          },
-          colors: {
-            gece: '#0b0d1a',
-            gece2: '#12162b',
-            kok: '#1a1f3d',
-            gokmavi: '#38bdf8',
-            ates: '#ff6b35',
-            altin: '#fbbf24',
-            bozkurt: '#a78bfa',
-            yesil: '#34d399',
-          },
-        },
-      },
-    };
-  </script>
+  
+  <link rel="stylesheet" href="css/tw.css">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
+  
+  
+  
 
   <link rel="stylesheet" href="css/style.css" />
-</head>
+<link rel="stylesheet" href="kesif/resim.css"></head>
 
 <body class="bg-gece text-slate-200 font-body antialiased overflow-x-hidden">
 
@@ -104,7 +82,7 @@
           </p>
 
           <div class="mt-8 flex flex-wrap gap-4">
-            <a href="#destanlar" class="btn-ates text-lg px-8 py-3">⚔️ Hikayeye Gir</a>
+            <a href="#destanlar" class="btn-ates text-lg px-8 py-3">⚔️ Hikâyeye Gir</a>
             <a href="#oyunlar" class="btn-cerceve text-lg px-8 py-3">🎮 Oyunları Dene</a>
           </div>
 
@@ -115,18 +93,7 @@
           </dl>
         </div>
 
-        <!-- Hero görsel alanı (yerine illüstrasyon gelecek) -->
-        <div class="reveal relative flex justify-center">
-          <div class="relative w-72 h-72 sm:w-96 sm:h-96">
-            <div class="absolute inset-0 rounded-full bg-gradient-to-br from-bozkurt/40 via-ates/30 to-gokmavi/30 blur-2xl animate-pulse"></div>
-            <div class="relative w-full h-full rounded-full border border-white/15 bg-gece2/80 flex items-center justify-center text-[9rem] sm:text-[11rem] float">
-              🐺
-            </div>
-            <span class="absolute -top-2 right-4 text-4xl float-yavas">🏹</span>
-            <span class="absolute bottom-6 -left-4 text-4xl float-yavas" style="animation-delay:-2s">🔥</span>
-            <span class="absolute bottom-0 right-2 text-4xl float-yavas" style="animation-delay:-4s">🦅</span>
-          </div>
-        </div>
+        <div class="reveal"><span aria-hidden="true" class="resim" style="--sheet:var(--tarih);--px:100%;--py:100%"></span><a class="btn-ates mt-4" href="kesif/index.html">Keşif Defteri · 11 durak →</a> <a class="btn-cerceve mt-4" href="kesif/index.html#defter">Günlük görevler ve pasaport →</a></div>
       </div>
     </section>
 
@@ -151,42 +118,42 @@
           <!-- Destan kartları -->
           <div class="lg:col-span-2 space-y-4 reveal">
             <a class="destan-kart" href="pages/hikaye.html?id=ergenekon" data-story="ergenekon" data-sonlar="6">
-              <span class="text-4xl">⛰️</span>
+              <span aria-hidden="true" class="resim miniResim" style="--sheet:var(--destan);--px:0%;--py:0%"></span>
               <div><h3>Ergenekon</h3><p>Demir dağı eritip özgürlüğe çıkış.</p></div>
               <span class="etiket bg-ates/20 text-ates">Oyna</span>
             </a>
             <a class="destan-kart" href="pages/hikaye.html?id=bozkurt" data-story="bozkurt" data-sonlar="6">
-              <span class="text-4xl">🐺</span>
+              <span aria-hidden="true" class="resim miniResim" style="--sheet:var(--destan);--px:100%;--py:0%"></span>
               <div><h3>Bozkurt Destanı</h3><p>Kutlu kurdun izinde bir yolculuk.</p></div>
               <span class="etiket bg-ates/20 text-ates">Oyna</span>
             </a>
             <a class="destan-kart" href="pages/hikaye.html?id=oguz-kagan" data-story="oguz-kagan" data-sonlar="6">
-              <span class="text-4xl">🏹</span>
+              <span aria-hidden="true" class="resim miniResim" style="--sheet:var(--destan);--px:0%;--py:50%"></span>
               <div><h3>Oğuz Kağan</h3><p>Altın yay, gümüş oklar ve büyük kağan.</p></div>
               <span class="etiket bg-ates/20 text-ates">Oyna</span>
             </a>
             <a class="destan-kart" href="pages/hikaye.html?id=yaratilis" data-story="yaratilis" data-sonlar="6">
-              <span class="text-4xl">🌳</span>
+              <span aria-hidden="true" class="resim miniResim" style="--sheet:var(--destan);--px:100%;--py:50%"></span>
               <div><h3>Yaratılış Destanı</h3><p>Kayra Han, Ak Ana ve dünyanın doğuşu.</p></div>
               <span class="etiket bg-ates/20 text-ates">Oyna</span>
             </a>
             <a class="destan-kart" href="pages/hikaye.html?id=kurtulus-savasi" data-story="kurtulus-savasi" data-sonlar="5">
-              <span class="text-4xl">🇹🇷</span>
+              <span aria-hidden="true" class="resim miniResim" style="--sheet:var(--tarih);--px:100%;--py:0%"></span>
               <div><h3>Kurtuluş Savaşı</h3><p>Mustafa Kemal'in gözünden Milli Mücadele.</p></div>
               <span class="etiket bg-ates/20 text-ates">Oyna</span>
             </a>
             <a class="destan-kart" href="pages/hikaye.html?id=bogac-han" data-story="bogac-han" data-sonlar="4">
-              <span class="text-4xl">🐂</span>
+              <span aria-hidden="true" class="resim miniResim" style="--sheet:var(--destan);--px:0%;--py:100%"></span>
               <div><h3>Boğaç Han</h3><p>Dede Korkut'tan bir yiğitlik hikayesi.</p></div>
               <span class="etiket bg-ates/20 text-ates">Oyna</span>
             </a>
             <a class="destan-kart" href="pages/hikaye.html?id=istanbul-fethi" data-story="istanbul-fethi" data-sonlar="4">
-              <span class="text-4xl">🏰</span>
+              <span aria-hidden="true" class="resim miniResim" style="--sheet:var(--destan);--px:100%;--py:100%"></span>
               <div><h3>İstanbul'un Fethi</h3><p>Genç bir çırağın gözünden 1453.</p></div>
               <span class="etiket bg-ates/20 text-ates">Oyna</span>
             </a>
             <a class="destan-kart" href="pages/hikaye.html?id=canakkale" data-story="canakkale" data-sonlar="4">
-              <span class="text-4xl">📖</span>
+              <span aria-hidden="true" class="resim miniResim" style="--sheet:var(--tarih);--px:0%;--py:0%"></span>
               <div><h3>Çanakkale Hikayesi</h3><p>Genç bir erin gözünden 1915.</p></div>
               <span class="etiket bg-ates/20 text-ates">Oyna</span>
             </a>
@@ -236,34 +203,40 @@
 
         <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <article class="oyun-kart reveal" style="--renk:#ff6b35">
-            <div class="oyun-ikon">🏹</div>
+            <span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:0%;--py:0%"></span>
             <h3>Mete Han'ın Okçuları</h3>
             <p>Hedefleri vur, ordunu disiplinle yönet. Refleks ve ritim oyunu.</p>
             <a href="pages/okcu.html" class="oyun-btn">Oyna →</a>
           </article>
           <article class="oyun-kart reveal" style="--renk:#38bdf8">
-            <div class="oyun-ikon">⚔️</div>
+            <span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:100%;--py:0%"></span>
             <h3>Malazgirt Taktiği</h3>
             <p>1071'de orduyu doğru konumlandır. Sıra tabanlı strateji.</p>
             <a href="pages/malazgirt.html" class="oyun-btn">Oyna →</a>
           </article>
           <article class="oyun-kart reveal" style="--renk:#fbbf24">
-            <div class="oyun-ikon">🧠</div>
+            <span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:0%;--py:50%"></span>
             <h3>Destan Avı</h3>
             <p>Bilgi yarışması! Doğru bil, puan ve rozetleri topla.</p>
             <a href="pages/destan-avi.html" class="oyun-btn">Yarışmaya Katıl →</a>
           </article>
           <article class="oyun-kart reveal" style="--renk:#34d399">
-            <div class="oyun-ikon">⛵</div>
+            <span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:100%;--py:50%"></span>
             <h3>Gemiler Karadan</h3>
             <p>Kızak yolunu döşe, gemiyi Haliç'e indir. Bulmaca oyunu.</p>
             <a href="pages/gemiler.html" class="oyun-btn">Oyna →</a>
           </article>
           <article class="oyun-kart reveal" style="--renk:#a78bfa">
-            <div class="oyun-ikon">🌙</div>
+            <span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:0%;--py:100%"></span>
             <h3>Nusret'in Gecesi</h3>
             <p>Projektörlerden kaçarak mayınları bırak. Dikkat ve planlama oyunu.</p>
             <a href="pages/nusret.html" class="oyun-btn">Oyna →</a>
+          </article>
+          <article class="oyun-kart reveal" style="--renk:#ffc369">
+            <img class="resim avCover" src="foto/4a.webp" alt="İshak Paşa Sarayı" loading="lazy">
+            <h3>Tarihî Eser Avcısı</h3>
+            <p>Fotoğraftan eseri tanı ya da verilen isme ait fotoğrafı seç.</p>
+            <a href="kesif/index.html#eser-avcisi" class="oyun-btn">Oyna →</a>
           </article>
         </div>
 
@@ -319,8 +292,8 @@
         </div>
         <div class="reveal order-1 lg:order-2 flex justify-center">
           <div class="avatar-onizleme">
-            <div class="text-8xl float">🧙</div>
-            <p class="mt-3 font-display font-bold">Adsız Kahraman</p>
+            <span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:100%;--py:100%"></span>
+            <p class="mt-3 font-display font-bold">Kahramanını seç</p>
             <p class="text-xs text-slate-400">Seviye 1 · Çırak</p>
           </div>
         </div>
@@ -332,18 +305,18 @@
       <div class="max-w-7xl mx-auto">
         <header class="text-center max-w-2xl mx-auto reveal">
           <h2 class="baslik">🎨 Atölye</h2>
-          <p class="mt-3 text-slate-400">Destanını çiz, kendi mini hikayeni yaz ve eserlerini sakla.</p>
+          <p class="mt-3 text-slate-400">Kahramanını ve yol arkadaşını seç. Maceranın sonunu sen belirle.</p>
         </header>
 
         <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-ates/40 to-bozkurt/40">🏔️</div><figcaption>Demir Dağ <small>Çizim fikri</small></figcaption></figure>
-          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-gokmavi/40 to-yesil/40">🐺</div><figcaption>Gri Kurt <small>Çizim fikri</small></figcaption></figure>
-          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-altin/40 to-ates/40">🦅</div><figcaption>Tuğrul Kuşu <small>Çizim fikri</small></figcaption></figure>
-          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-bozkurt/40 to-gokmavi/40">🏹</div><figcaption>Son Ok <small>Çizim fikri</small></figcaption></figure>
+          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-ates/40 to-bozkurt/40">🏔️</div><figcaption>Demir Dağ <small>İlham kartı</small></figcaption></figure>
+          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-gokmavi/40 to-yesil/40">🐺</div><figcaption>Gri Kurt <small>İlham kartı</small></figcaption></figure>
+          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-altin/40 to-ates/40">🦅</div><figcaption>Tuğrul Kuşu <small>İlham kartı</small></figcaption></figure>
+          <figure class="galeri-kart reveal"><div class="galeri-gorsel from-bozkurt/40 to-gokmavi/40">🏹</div><figcaption>Son Ok <small>İlham kartı</small></figcaption></figure>
         </div>
 
         <p class="mt-8 text-center text-xs text-slate-500 reveal">
-          🔒 Eserlerin yalnızca bu cihazın tarayıcısında saklanır, hiçbir yere gönderilmez.
+          Öykülerin yayımlanmaz. Aynı tarayıcıyı kullananlar raftaki öyküleri görebilir.
         </p>
         <div class="mt-6 text-center reveal"><a href="pages/atolye.html" class="btn-cerceve">Atölyeye Git</a></div>
       </div>

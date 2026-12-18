@@ -28,8 +28,8 @@
     ['ten', 'sac', 'tunik', 'bork', 'sancak'].forEach((a) => { r[a] = idx(g[a], SECENEK[a].length, VARSAYILAN[a]); });
     return r;
   }
-  function yukle() { try { return temizle(JSON.parse(localStorage.getItem(ANAHTAR))); } catch (e) { return temizle(null); } }
-  function kaydet(k) { try { localStorage.setItem(ANAHTAR, JSON.stringify(k)); return true; } catch (e) { return false; } }
+  function yukle() { try { return temizle(DDProfile.read(ANAHTAR)); } catch (e) { return temizle(null); } }
+  function kaydet(k) { try { return DDProfile.write(ANAHTAR,temizle(k)); } catch (e) { return false; } }
 
   const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
 
@@ -125,6 +125,22 @@
   const $ = (id) => document.getElementById(id);
   let k = yukle(), t = 0, kayitli = JSON.stringify(k), mesaj = 0;
 
+  let klasik=DDArt.classic();
+  function gorselSec(){
+    $('artSwitch').textContent=klasik?'Resimli görünüme geç':'Klasik renkleri düzenle';
+    for(const field of ['ten','sac','tunik','bork','sancak'])$(field+'Sec').closest('.grup').hidden=!klasik;
+  }
+  $('artSwitch').onclick=()=>{klasik=!klasik;DDProfile.write('dd_klasik',klasik);gorselSec();autoSave()};
+  gorselSec();
+  function portre(g){
+    if(klasik||!DDArt.sprite.naturalWidth||!DDArt.valley(g,W,H))return false;
+    const shade=g.createLinearGradient(0,0,0,160);
+    shade.addColorStop(0,'#08152bf2');shade.addColorStop(1,'#08152b00');g.fillStyle=shade;g.fillRect(0,0,W,160);
+    DD.Cizim.golge(g,288,443,100,13);
+    DDArt.draw(g,DDArt.hero(k),288,448,305);
+    DDArt.draw(g,DDArt.pet(k),109,k.yoldas==='kartal'?224:465,k.yoldas==='at'?155:126);
+    return true;
+  }
   function renkSatiri(kimlik, anahtar) {
     const kap = $(kimlik); kap.innerHTML = '';
     SECENEK[anahtar].forEach((r, i) => {
@@ -142,18 +158,23 @@
       kap.appendChild(b);
     });
   }
+  function autoSave(){
+    const raw=JSON.stringify(k);
+    if(raw!==kayitli){kaydet(k);kayitli=raw}
+    $('kayitDurum').textContent=DDProfile.temporary()?(window.parent!==window?'Yalnızca bu sekmede saklanıyor.':'Kayıt kapalı. Sayfadan çıkınca değişiklikler kaybolabilir.'):'✓ Otomatik kayıt açık';
+  }
   function arayuz() {
     secimSatiri('sinifSec', 'sinif'); secimSatiri('yoldasSec', 'yoldas');
     ['ten', 'sac', 'tunik', 'bork', 'sancak'].forEach((a) => renkSatiri(a + 'Sec', a));
     $('sinifBilgi').textContent = SINIF_BILGI[k.sinif];
     $('kartAd').textContent = k.ad; $('kartSinif').textContent = SECENEK.sinif.find((x) => x[0] === k.sinif)[1];
     $('adGiris').value !== k.ad && ($('adGiris').value = k.ad);
-    $('kayitDurum').textContent = JSON.stringify(k) === kayitli ? '✔ Kayıtlı' : '● Kaydedilmedi';
+    autoSave();
   }
-  $('adGiris').addEventListener('input', (e) => { k.ad = e.target.value.replace(/[^\p{L}\p{N} '’-]/gu, '').slice(0, 16); $('kartAd').textContent = k.ad.trim() || 'Adsız Kahraman'; });
-  $('adGiris').addEventListener('blur', () => { k.ad = k.ad.trim(); if (!k.ad) k.ad = VARSAYILAN.ad; $('adGiris').value = k.ad; $('kartAd').textContent = k.ad; $('kayitDurum').textContent = JSON.stringify(k) === kayitli ? '✔ Kayıtlı' : '● Kaydedilmedi'; });
+  $('adGiris').addEventListener('input', (e) => { k.ad = e.target.value.replace(/[^\p{L}\p{N} '’-]/gu, '').slice(0, 16); $('kartAd').textContent = k.ad.trim() || 'Adsız Kahraman';autoSave(); });
+  $('adGiris').addEventListener('blur', () => { k.ad = k.ad.trim(); if (!k.ad) k.ad = VARSAYILAN.ad; $('adGiris').value = k.ad; $('kartAd').textContent = k.ad; autoSave(); });
   $('kaydetBtn').addEventListener('click', () => {
-    k = temizle(k); if (kaydet(k)) { kayitli = JSON.stringify(k); DD.rozetVer('kahraman-yaratici') && (mesaj = 1); DD.xpGoster(); }
+    k = temizle(k); if(!kaydet(k)){ autoSave();return; } { kayitli = JSON.stringify(k); DD.rozetVer('kahraman-yaratici') && (mesaj = 1); DD.xpGoster(); }
     $('kayitDurum').textContent = mesaj ? '🏅 Yeni rozet: Kahraman Yaratıcı!' : '✔ Kaydedildi, oyunlarda kullanılacak';
     if (mesaj) { DD.xpEkle(20); DD.xpGoster(); mesaj = 0; } arayuz();
   });
@@ -164,13 +185,14 @@
   });
   $('indirBtn').addEventListener('click', () => {
     const c = document.createElement('canvas'); c.width = W * 2; c.height = H * 2; const g = c.getContext('2d'); g.scale(2, 2);
-    g.fillStyle = '#12162e'; g.fillRect(0, 0, W, H); ciz(g, W / 2, 440, k, 0, 1.45);
+    g.fillStyle = '#12162e'; g.fillRect(0, 0, W, H); if(!portre(g)) ciz(g, W / 2, 440, k, 0, 1.45);
     g.fillStyle = '#fbbf24'; g.font = '800 26px Rubik, sans-serif'; g.textAlign = 'center'; g.fillText(k.ad || 'Kahraman', W / 2, 40);
     const a = document.createElement('a'); a.download = 'kahramanim.png'; a.href = c.toDataURL('image/png'); a.click();
   });
 
   function dongu(ms) {
     t = ms / 1000;
+    if(portre(ctx)){requestAnimationFrame(dongu);return}
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1b2250'); g.addColorStop(1, '#3a2a5e');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     for (let i = 0; i < 30; i++) { ctx.fillStyle = 'rgba(255,255,255,' + (0.3 + 0.5 * Math.abs(Math.sin(t + i))) + ')'; ctx.fillRect((i * 97) % W, (i * 53) % 260, 2, 2); }
@@ -178,6 +200,9 @@
     ciz(ctx, W / 2, 440, k, t, 1.45);
     requestAnimationFrame(dongu);
   }
+  window.addEventListener('pageshow',e=>{
+    if(e.persisted){k=yukle();kayitli=JSON.stringify(k);klasik=DDArt.classic();gorselSec();arayuz()}
+  });
   arayuz(); requestAnimationFrame(dongu); DD.xpGoster();
   window.__studyo = { get k() { return k; } };
 })();

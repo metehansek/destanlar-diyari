@@ -34,6 +34,7 @@
         (hedef && !birakildi ? ' hedef' : '') + (komsu && !tehlike ? ' guvenli' : '') +
         (i === s.yer && N.isikta(no, i, s.t) ? ' yakalandi' : '');
       k.textContent = i === s.yer ? '🚢' : birakildi ? '💣' : hedef ? '🎯' : i === N.BASLA ? '🏠' : '';
+      if (i === s.yer) { k.classList.add('denizci'); k.innerHTML='<span aria-hidden="true" class="resim" style="--sheet:var(--oyun);--px:0%;--py:100%"></span>'; }
       k.setAttribute('aria-label', [golge ? 'gölge' : 'deniz', i === s.yer ? 'gemi' : '', hedef ? (birakildi ? 'mayın bırakıldı' : 'mayın noktası') : '',
         tehlike ? 'tehlikeli' : '', komsu && !tehlike ? 'güvenli adım' : ''].filter(Boolean).join(', '));
     });

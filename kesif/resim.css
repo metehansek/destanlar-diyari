@@ -1,0 +1,80 @@
+:root{--destan:url(destan.webp);--tarih:url(tarih.webp);--oyun:url(oyun.webp);--portre:url(kahraman.webp);--bozkir:url(bozkir.webp)}
+.resim{position:relative;overflow:hidden;display:block;width:100%;aspect-ratio:1.5;border-radius:16px;background-color:#113756;isolation:isolate}
+.resim:before{content:'';position:absolute;inset:-1.25%;background:var(--sheet) var(--px) var(--py)/200% 300% no-repeat;transition:transform .35s ease}
+@media(prefers-reduced-motion:no-preference){.kitapKapak:hover .resim:before,.oyun-kart:hover .resim:before,.merkez-kart:hover .resim:before{transform:scale(1.05)}}
+.kitapKapak{display:flex;align-items:stretch;flex-direction:column;padding:0 0 18px;text-align:left;justify-content:flex-start;border-radius:18px;overflow:hidden;background:#12253e}
+.kitapKapak .resim{border-radius:0;flex:none}
+.kitapKapak small,.kitapKapak b,.kitapKapak .desc{margin:0 16px}
+.kitapKapak small{margin-top:15px;display:flex;justify-content:space-between;gap:4px}
+.kitapKapak b{font: bold 24px Georgia,serif;color:#fff;margin-top:6px}
+.kitapKapak .desc{color:#c6d7e7;font-weight:450;margin-top:3px}
+.kitapKapak em{color:#90e0c4;font-style:normal}
+#cards,.arcade{grid-template-columns:repeat(3,minmax(0,1fr))}
+.resimli{display:grid;grid-template-columns:1fr 1.14fr;gap:24px;align-items:start;margin-top:16px}
+.resimli h1{font-size:clamp(30px,4vw,50px)}
+.resimli figure{margin:0;position:sticky;top:16px}
+.resimli figcaption{color:#bacbdc;font-size:13px;margin-top:8px}
+.resimli .resim{border:1px solid #476682}
+.resimli .stack button{line-height:1.4}
+.resimli .stack button:hover{background:#244763}
+.resimli .stack button.gold:hover{background:#ffd799}
+header nav button{padding-inline:10px}
+.miniResim{width:108px;flex:0 0 108px;border-radius:10px}
+.oyun-kart .resim,.merkez-kart .resim{margin:0 0 1rem}
+.oyun-kart,.merkez-kart{background-color:#11263e}
+.oyun-govde .oyun-sayfa .oyun-baslik{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;line-height:1.1}
+.oyun-baslik .resim{width:110px;flex-shrink:0}
+.oyun-govde .oyun-panel{background:linear-gradient(#061326ab,#061326ed),var(--bozkir) center/cover;overflow:auto;padding-block:18px}
+.oyun-govde .oyun-panel>*{flex-shrink:0}
+.oyun-govde .oyun-ust-ic{flex-wrap:wrap;gap:6px}
+.oyun-govde .oyun-alt{margin:.55rem auto 1rem}
+.oyun-govde .oyun-panel button{cursor:pointer}
+.oyun-govde .oyun-ust-ic .xp-rozet{font-size:14px}
+.oyun-govde .studyo-ana .onizleme{overflow:hidden}
+.kare.denizci{position:relative}
+.denizci .resim{width:94%;margin:auto;aspect-ratio:1.5;border:1px solid #ffe29d;border-radius:6px;pointer-events:none}
+#sahneKart>.resim{max-width:410px;margin:0 auto 20px}
+#sahneEmoji{display:none}
+#sahneMetin{min-height:0}
+.oyun-govde .onizleme .btn-cerceve{padding:9px 12px;margin:6px;background:#132e44;color:#ffe2a2;cursor:pointer}
+.oyun-govde .onizleme .kimlik{flex-wrap:wrap}
+@media(max-width:900px){#cards,.arcade{grid-template-columns:repeat(2,minmax(0,1fr))}.resimli{display:block}.resimli figure{position:static;max-width:420px;margin:0 auto}.resimli .resim{max-width:100%}header nav{flex-wrap:wrap;justify-content:center}header nav button{padding-inline:8px}.miniResim{width:74px;flex-basis:74px}}
+@media(max-width:540px){.kitapKapak small{font-size:10px;letter-spacing:0}.kitapKapak b{font-size:19px}.kitapKapak small,.kitapKapak b,.kitapKapak .desc{margin-inline:10px}.kitapKapak .desc{font-size:13px}#cards,.arcade{gap:9px}.oyun-baslik .resim{width:74px}.oyun-govde .oyun-kutu:has(.oyun-panel:not(.gizli)) .oyun-panel{position:relative;inset:auto}.oyun-kutu:has(.oyun-panel:not(.gizli)) canvas{height:0}.oyun-govde .oyun-sayfa{padding:.8rem}.destan-kart{flex-wrap:wrap}.destan-kart>div{flex:1;min-width:110px}}
+@media(max-width:350px){#cards,.arcade{grid-template-columns:1fr}}
+
+img.avCover{object-fit:cover}
+.av{max-width:980px;margin:auto;background:linear-gradient(135deg,#142e48,#0c1c31);padding:clamp(12px,3vw,30px);border:1px solid #34516c;border-radius:22px}
+.avTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.avTop small{text-align:right}
+.av h2{font-size:clamp(24px,3.5vw,38px);outline:none}
+.avIntro,.avNames{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+.av figure{margin:0}
+.av figure img,.avMain{display:block;width:100%;max-height:48vh;object-fit:contain;background:#061220;border-radius:14px}
+.av figcaption,.av details{font-size:14px;color:#c1d5e4;padding-top:10px}
+.av summary{cursor:pointer}
+.av details a,.av figcaption a{display:inline;padding:0;border:0;text-decoration:underline;background:none;font-size:inherit}
+.avModes,.avNames>div{display:grid;gap:10px}
+.avModes button{display:grid;text-align:left;justify-content:stretch;gap:3px}
+.avModes b{font-size:18px}
+.avModes span{font-weight:400}
+.av progress{accent-color:#ffc369;width:100%;display:block;height:9px}
+.avPics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.avOption{position:relative;gap:10px;border-width:2px;padding:10px;font-size:17px;text-align:left;justify-content:flex-start;overflow-wrap:anywhere}
+.avOption b{background:#ffcd80;color:#10253b;border-radius:50%;display:grid;place-items:center;width:32px;height:32px;flex:none}
+.avOption span{font-size:14px}
+.avPics button{display:flex;flex-direction:column;align-items:flex-start;padding:6px}
+.avPics img{display:block;width:100%;height:clamp(140px,21vw,255px);object-fit:contain;background:#061220;border-radius:9px}
+.avOption span:empty{display:none}
+.avOption.avYes{border-color:#6fe6b9;background:#10463f;color:#bcffe4}
+.avOption.avNo{border-color:#ff9c87;background:#542938;color:#ffe6de}
+.avNote,.avEnd{background:#08192a;margin-top:15px;border-radius:16px;padding:16px}
+.avNote h3,.avNote p{margin:8px 0}
+@media(max-width:680px){
+ .avIntro,.avNames,.avPics{grid-template-columns:1fr;gap:10px}
+ .avPics button{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center}
+ .avPics img{height:clamp(116px,19vh,185px)}
+ .avPics span{grid-column:1/-1}
+ .avMain{max-height:32vh}
+ .avOption{font-size:15px}
+ .avTop small{font-size:11px;letter-spacing:0}
+}

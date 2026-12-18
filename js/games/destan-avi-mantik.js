@@ -8,23 +8,23 @@
   const HAVUZ = [
     [D, 'Ergenekon Destanı\'nda Türkler dağlardan nasıl çıktı?', ['Demir dağı eriterek', 'Denizi aşarak', 'Gizli bir mağaradan', 'Kervanla'], 0, 'Efsaneye göre demirci bir usta ve boylar demir dağı eritip geçit açtı.'],
     [D, 'Nevruz hangi mevsimin başlangıcında kutlanır?', ['Kış', 'İlkbahar', 'Yaz', 'Sonbahar'], 1, 'Nevruz, ilkbaharın gelişini kutlar ve Ergenekon\'dan çıkışla da anılır.'],
-    [D, 'Türk destanlarında Bozkurt genellikle neyi simgeler?', ['Korkuyu', 'Yol gösterici ve kurtarıcıyı', 'Kıtlığı', 'Denizi'], 1, 'Bozkurt, destanlarda yol gösteren ve kurtaran kutsal bir varlıktır.'],
+    [D, 'Bozkurt hikâyemizde hayatta kalan çocuğa hangi hayvan yaklaşır?', ['Geyik', 'Dişi kurt', 'Kartal', 'Tay'], 1, 'Dişi kurt motifi Göktürk köken anlatılarında da görülür.'],
     [D, 'Oğuz Kağan\'ın kaç oğlu vardı?', ['3', '4', '6', '9'], 2, 'Oğuz Kağan\'ın altı oğlu vardı: Gün, Ay, Yıldız, Gök, Dağ ve Deniz.'],
-    [M, 'Altay inancında yaratılıştan önce her yeri ne kaplıyordu?', ['Ateş', 'Buz', 'Su', 'Bulut'], 2, 'Anlatıya göre başlangıçta yalnızca uçsuz bucaksız su vardı.'],
-    [M, 'Altay yaratılış anlatısında yaratıcı olarak bilinen varlık kimdir?', ['Kayra Han', 'Erlik Han', 'Mete Han', 'Atilla'], 0, 'Kayra Han, yaratıcı kabul edilir.'],
+    [M, 'Oyundaki Altay yaratılış anlatısında başlangıçta her yeri ne kaplıyordu?', ['Ateş', 'Buz', 'Su', 'Bulut'], 2, 'Anlatıya göre başlangıçta yalnızca uçsuz bucaksız su vardı.'],
+    [M, 'Sitemizdeki Yaratılış hikâyesinde küçük kıvılcım kimin yanında doğar?', ['Kayra Han', 'Erlik Han', 'Mete Han', 'Attila'], 0, 'Oyundaki kıvılcım Kayra Han’ın yanında doğar. Farklı anlatılarda kahramanlar değişebilir.'],
     [M, 'Türk mitolojisinde yeraltı dünyasının hükümdarı kimdir?', ['Umay', 'Kayra Han', 'Erlik Han', 'Ülgen'], 2, 'Erlik Han, yeraltı dünyasının ve karanlığın hükümdarıdır.'],
-    [T, 'Çanakkale Deniz Zaferi hangi tarihte kazanıldı?', ['18 Mart 1915', '25 Nisan 1915', '10 Ağustos 1915', '29 Ekim 1923'], 0, '18 Mart 1915\'te Müttefik donanması Boğaz\'ı geçemedi.'],
-    [T, '18 Mart öncesinde Erenköy Koyu\'na mayın döken gemi hangisidir?', ['Bandırma', 'Nusret', 'Yavuz', 'Hamidiye'], 1, 'Nusret, 7-8 Mart 1915 gecesi 26 mayın döktü.'],
-    [T, '18 Mart\'ta ağır bir top mermisini sırtında taşımasıyla bilinen asker kimdir?', ['Seyit Onbaşı', 'Ulubatlı Hasan', 'Yahya Çavuş', 'Alp Arslan'], 0, 'Seyit Onbaşı Rumeli Mecidiye Tabyası\'ndaki kahramanlığıyla anılır.'],
+    [T, 'Çanakkale Deniz Zaferi hangi tarihte kazanıldı?', ['18 Mart 1915', '25 Nisan 1915', '10 Ağustos 1915', '29 Ekim 1923'], 0, '18 Mart 1915 deniz zaferinin tarihidir. 25 Nisan 1915 ise kara çıkarmalarının başladığı gündür.'],
+    [T, 'Pîrî Reis 1513 tarihli dünya haritasını nerede çizdi?', ['Ankara', 'Gelibolu', 'Samsun', 'Konya'], 1, 'Pîrî Reis haritayı Gelibolu’da çizdi. Günümüze bir parçası ulaştı.'],
+    [T, 'Önce hangi olay yaşandı?', ['Çanakkale Deniz Zaferi', 'Gelibolu’ya kara çıkarmaları', 'Anafartalar muharebeleri', 'Gelibolu’nun son tahliyesi'], 0, '18 Mart 1915’teki deniz zaferini 25 Nisan’daki kara çıkarmaları izledi.'],
     [T, 'Müttefikler Gelibolu Yarımadası\'na kara çıkarmasını hangi tarihte başlattı?', ['18 Mart 1915', '25 Nisan 1915', '23 Nisan 1920', '19 Mayıs 1919'], 1, 'Kara çıkarmaları 25 Nisan 1915 sabahı başladı.'],
     [T, 'Arıburnu\'nda Mustafa Kemal\'in ileri sürdüğü alay hangisidir?', ['27. Süvari', '57. Alay', '99. Alay', '10. Alay'], 1, '57. Alay, ilerleyişin durdurulmasında büyük rol oynadı.'],
-    [T, 'Conkbayırı\'nda Mustafa Kemal\'i şarapnel parçasından ne korudu?', ['Cebindeki saat', 'Kalkanı', 'Dürbünü', 'Kılıcı'], 0, 'Şarapnel parçası cebindeki saate çarptı.'],
+    [T, 'Gelibolu’daki son tahliye hangi yıl tamamlandı?', ['1916', '1914', '1915', '1918'], 0, 'Cephedeki son tahliye Ocak 1916’da tamamlandı.'],
     [T, 'Çanakkale Savaşı sırasında Mustafa Kemal Ağustos 1915\'te hangi grubun komutanı oldu?', ['Anafartalar Grubu', 'Kafkas Grubu', 'Yıldırım Grubu', 'Batı Grubu'], 0, 'Albay Mustafa Kemal Anafartalar Grubu komutanlığına getirildi.'],
     [T, 'Aşağıdakilerden hangisi 18 Mart\'ta batan gemilerden biridir?', ['Bouvet', 'Nusret', 'Bandırma', 'Ertuğrul'], 0, 'Bouvet, mayına çarparak battı.'],
     [D, '⛰️🔥⚒️ Bu resimler hangi destanı anlatır?', ['Ergenekon', 'Yaratılış', 'Manas', 'Oğuz Kağan'], 0, 'Demir dağın eritilmesi Ergenekon Destanı\'nın en bilinen sahnesidir.'],
     [D, '🏹🌟 Altın yay ve gümüş oklar hangi destanda geçer?', ['Ergenekon', 'Oğuz Kağan', 'Bozkurt', 'Yaratılış'], 1, 'Oğuz Kağan Destanı\'nda altın yay ve üç gümüş ok oğullara paylaştırılır.'],
     [M, '🌳 Göğe uzanan bu ağaç Türk mitolojisinde neyi simgeler?', ['Savaşı', 'Yer ile göğün bağını', 'Kışı', 'Susuzluğu'], 1, 'Hayat Ağacı yer ile göğü birbirine bağlar.'],
-    [T, '🚢🌙💣 Gece sessizce mayın döşeyen Çanakkale gemisi hangisidir?', ['Nusret', 'Bandırma', 'Ertuğrul', 'Yavuz'], 0, 'Nusret 7-8 Mart 1915 gecesi mayın döktü.'],
+    [D, 'Manas üçlemesinde Manas’tan sonra hangi bölüm gelir?', ['Semetey', 'Seytek', 'Boğaç Han', 'Ergenekon'], 0, 'Üçlemenin sırası Manas, Semetey ve Seytek şeklindedir.'],
     [T, '🚢🌅 Mustafa Kemal Samsun\'a hangi vapurla gitti?', ['Nusret', 'Bandırma', 'Ertuğrul', 'Hamidiye'], 1, '16 Mayıs 1919\'da İstanbul\'dan Bandırma Vapuru\'yla yola çıktı.'],
     [D, 'Manas Destanı hangi Türk topluluğunun destanıdır?', ['Kırgızlar', 'Uygurlar', 'Oğuzlar', 'Hunlar'], 0, 'Manas, Kırgızların dünyanın en uzun destanlarından biri sayılan büyük destanıdır.'],
     [D, 'Dede Korkut Hikâyeleri\'nde bir boğayı yenerek adını alan yiğit kimdir?', ['Boğaç Han', 'Deli Dumrul', 'Bamsı Beyrek', 'Tepegöz'], 0, 'Boğaç Han, boğayı yendiği için bu adı aldı.'],
@@ -32,19 +32,19 @@
     [T, 'TBMM hangi şehirde açıldı?', ['İstanbul', 'Ankara', 'Sivas', 'Erzurum'], 1, 'Meclis 23 Nisan 1920\'de Ankara\'da açıldı.'],
     [T, 'Lozan Barış Antlaşması hangi tarihte imzalandı?', ['30 Ağustos 1922', '24 Temmuz 1923', '29 Ekim 1923', '23 Nisan 1920'], 1, 'Lozan 24 Temmuz 1923\'te imzalandı.'],
     [T, 'İzmir hangi tarihte kurtarıldı?', ['26 Ağustos 1922', '30 Ağustos 1922', '9 Eylül 1922', '19 Mayıs 1919'], 2, 'İzmir 9 Eylül 1922\'de kurtarıldı.'],
-    [T, 'İnönü savaşlarında Batı Cephesi komutanı kimdi?', ['İsmet Paşa', 'Kâzım Karabekir', 'Fevzi Paşa', 'Enver Paşa'], 0, 'İsmet Paşa soyadını bu zaferlerden aldı.'],
+    [T, 'İnönü savaşlarında Batı Cephesi komutanı kimdi?', ['İsmet Paşa', 'Kâzım Karabekir', 'Fevzi Paşa', 'Enver Paşa'], 0, 'İsmet Bey, İnönü muharebelerinde Batı Cephesi’ne komuta etti. Daha sonra İnönü soyadını aldı.'],
     [T, '23 Nisan hangi bayram olarak kutlanır?', ['Zafer Bayramı', 'Cumhuriyet Bayramı', 'Ulusal Egemenlik ve Çocuk Bayramı', 'Gençlik ve Spor Bayramı'], 2, 'Atatürk bu günü çocuklara armağan etti.'],
     [T, 'Kurtuluş Savaşı\'nı ve Cumhuriyet\'in kuruluşunu anlatan Atatürk eseri hangisidir?', ['Nutuk', 'Safahat', 'Divan', 'Seyahatname'], 0, 'Atatürk Nutuk\'u 1927\'de okudu.'],
     [T, 'İstanbul\'u fetheden padişah kimdir?', ['II. Mehmed', 'Osman Bey', 'Yavuz Sultan Selim', 'Kanuni Sultan Süleyman'], 0, 'II. Mehmed fetihten sonra "Fatih" unvanıyla anıldı.'],
     [T, 'Fetihten önce Boğaz\'a yapılan kale hangisidir?', ['Rumeli Hisarı', 'Galata Kulesi', 'Yedikule', 'Kız Kulesi'], 0, 'Rumeli Hisarı 1452\'de Anadolu Hisarı\'nın karşısına yapıldı.'],
     [T, 'Haliç\'in girişi neyle kapatılmıştı?', ['Zincirle', 'Duvarla', 'Ağaçlarla', 'Buzla'], 0, 'Bizanslılar Haliç\'i kalın bir zincirle kapatmıştı.'],
     [T, 'Osmanlılar gemilerini Haliç\'e nasıl indirdi?', ['Karadan yürüterek', 'Zinciri keserek', 'Tünel kazarak', 'Geceleyin zincirin altından'], 0, 'Gemiler kızaklarla tepelerden aşırıldı.'],
-    [T, 'Mete Han ordusuna emir verirken hangi aracı kullanırdı?', ['Davul', 'Islıklı ok', 'Zil', 'Kılıç'], 1, 'Mete Han\'ın askerlerini ıslıklı okla eğittiği anlatılır.'],
+    [T, 'Hangi yazıt daha önce dikildi?', ['Bilge Kağan', 'Kül Tigin', 'Aynı yıl dikildiler', 'İkisinin de tarihi bilinmiyor'], 1, 'Kül Tigin yazıtı 732, Bilge Kağan yazıtı 735 yılına tarihlenir.'],
     [T, 'Orhun Yazıtları hangi Türk devletine aittir?', ['Hunlar', 'Göktürkler', 'Selçuklular', 'Osmanlılar'], 1, 'Orhun Yazıtları Göktürk Devleti döneminde dikilmiştir.'],
     [T, 'Malazgirt Savaşı hangi yılda yapıldı?', ['1071', '1299', '1453', '1923'], 0, 'Malazgirt Savaşı 26 Ağustos 1071\'de yapıldı.'],
     [T, 'Malazgirt Savaşı\'nda Selçuklu ordusunun komutanı kimdi?', ['Tuğrul Bey', 'Alp Arslan', 'Osman Bey', 'Mete Han'], 1, 'Selçuklu Sultanı Alp Arslan ordunun başındaydı.'],
     [T, 'Malazgirt\'te esir düşen Bizans imparatoru kimdir?', ['Romanos Diogenes', 'Konstantin', 'Justinianus', 'Herakleios'], 0, 'İmparator Romanos Diogenes esir alındı ve sonra bir anlaşmayla serbest bırakıldı.'],
-    [T, 'Büyük Selçuklu Devleti\'nin kurucusu olarak bilinen hükümdar kimdir?', ['Tuğrul Bey', 'Kılıç Arslan', 'Bumin Kağan', 'Oğuz Kağan'], 0, 'Selçuklu Devleti\'nin ilk sultanı Tuğrul Bey\'dir.'],
+    [T, 'Çağrı Bey ile birlikte Büyük Selçuklu Devleti’nin kuruluşunda rol alan kardeşi kimdir?', ['Tuğrul Bey', 'Kılıç Arslan', 'Bumin Kağan', 'Oğuz Kağan'], 0, 'Selçuklu Devleti\'nin ilk sultanı Tuğrul Bey\'dir.'],
     [T, 'İstanbul hangi yılda fethedildi?', ['1071', '1299', '1453', '1517'], 2, 'Fatih Sultan Mehmet İstanbul\'u 1453\'te fethetti.'],
     [T, 'Osmanlı Devleti\'ni kuran kişi kimdir?', ['Osman Bey', 'Alp Arslan', 'Tuğrul Bey', 'Bumin Kağan'], 0, 'Osmanlı Devleti Osman Bey tarafından kuruldu.'],
     [T, 'Mustafa Kemal Atatürk Samsun\'a hangi tarihte çıktı?', ['19 Mayıs 1919', '23 Nisan 1920', '30 Ağustos 1922', '29 Ekim 1923'], 0, '19 Mayıs 1919, Kurtuluş Savaşı\'nın başlangıcı sayılır.'],
@@ -60,7 +60,7 @@
     [T, 'Anadolu Selçuklu Devleti\'nin uzun süre başkenti olan şehir hangisidir?', ['Konya', 'Bursa', 'Edirne', 'Samsun'], 0, 'Konya, Anadolu Selçuklularının en bilinen başkentidir.'],
     [T, 'Başkomutanlık Meydan Muharebesi hangi yerde sona erdi?', ['Sakarya', 'Dumlupınar', 'İnönü', 'Çanakkale'], 1, 'Muharebe, 30 Ağustos 1922\'de Dumlupınar\'da kazanıldı.'],
     [M, 'Türk mitolojisinde yer ile göğü birbirine bağlayan kutsal ağaç hangisidir?', ['Hayat Ağacı (Ulu Ağaç)', 'Zeytin Ağacı', 'Çınar', 'Söğüt'], 0, 'Hayat Ağacı, yeri göğe bağlayan kutsal bir sembol olarak anlatılır.'],
-    [T, 'Göktürk Devleti\'nin kurucusu olarak bilinen kağan kimdir?', ['Bumin Kağan', 'Mete Han', 'Atilla', 'Oğuz Kağan'], 0, 'Göktürk Devleti Bumin Kağan önderliğinde kuruldu.'],
+    [T, 'Göktürk Devleti\'nin kurucusu olarak bilinen kağan kimdir?', ['Bumin Kağan', 'Mete Han', 'Attila', 'Oğuz Kağan'], 0, 'Göktürk Devleti Bumin Kağan önderliğinde kuruldu.'],
   ];
 
   // Doğru mu yanlış mı: [kategori, cümle, doğruMu, açıklama]
@@ -73,7 +73,7 @@
     [M, 'Altay yaratılış anlatısına göre başlangıçta her yer suyla kaplıydı.', true, 'Anlatı uçsuz bucaksız sularla başlar.'],
     [T, 'Orhun Yazıtları Göktürklerden kalmıştır.', true, 'Yazıtlar II. Göktürk Devleti döneminde dikildi.'],
     [T, 'İstanbul 1071 yılında fethedildi.', false, 'İstanbul 1453\'te fethedildi; 1071 Malazgirt Savaşı\'nın yılıdır.'],
-    [T, 'Nusret bir savaş uçağıdır.', false, 'Nusret bir mayın gemisidir.'],
+    [T, 'Pîrî Reis’in 1513 tarihli haritasının tamamı günümüze ulaştı.', false, 'Haritanın yalnızca bir parçası günümüze ulaşmıştır.'],
     [T, '18 Mart 1915\'te Müttefik donanması Çanakkale Boğazı\'nı geçemedi.', true, 'Bu yüzden 18 Mart Deniz Zaferi olarak anılır.'],
     [T, '57. Alay, Arıburnu\'ndaki savunmada görev yaptı.', true, '57. Alay 25 Nisan\'da Arıburnu\'na ileri sürüldü.'],
     [T, 'Çanakkale\'de kara savaşları 25 Nisan 1915\'te başladı.', true, 'Müttefikler o sabah kıyılara çıktı.'],
@@ -83,11 +83,11 @@
   // Sıralama: [kategori, yönerge, doğru sıradaki 4 öge, açıklama]
   const SIRA = [
     [T, 'Fetih olaylarını sırala.', ['Rumeli Hisarı\'nın yapılışı', 'Kuşatmanın başlaması', 'Gemilerin karadan yürütülmesi', 'Şehrin fethi'], '1452, 6 Nisan, 22 Nisan ve 29 Mayıs 1453.'],
-    [T, 'Çanakkale olaylarını en eskiden en yeniye sırala.', ['Nusret mayın döküyor', '18 Mart Deniz Zaferi', 'Kara çıkarmaları', 'Conkbayırı taarruzu'], '7-8 Mart, 18 Mart, 25 Nisan ve 10 Ağustos 1915.'],
+    [T, 'Çanakkale olaylarını en eskiden en yeniye sırala.', ['18 Mart Deniz Zaferi', 'Kara çıkarmalarının başlaması', 'Anafartalar muharebeleri', 'Son tahliye'], 'Mart, Nisan ve Ağustos 1915 ile Ocak 1916.'],
     [T, 'Milli Mücadele\'nin ilk adımlarını sırala.', ['Samsun\'a çıkış', 'Erzurum Kongresi', 'Sivas Kongresi', 'TBMM\'nin açılışı'], 'Mayıs 1919, Temmuz 1919, Eylül 1919 ve Nisan 1920.'],
     [T, 'Zafere giden yolu sırala.', ['Sakarya Meydan Muharebesi', 'Büyük Taarruz', 'İzmir\'in kurtuluşu', 'Cumhuriyet\'in ilanı'], '1921, 26 Ağustos 1922, 9 Eylül 1922 ve 29 Ekim 1923.'],
-    [T, 'Bu olayları en eskiden en yeniye sırala.', ['Malazgirt Savaşı', 'Osmanlı\'nın kuruluşu', 'İstanbul\'un fethi', 'Cumhuriyet\'in ilanı'], '1071, 1299, 1453 ve 1923.'],
-    [T, 'Türk tarihinden bu olayları sırala.', ['Mete Han\'ın tahta çıkışı', 'Göktürk Devleti\'nin kuruluşu', 'Orhun Yazıtları\'nın dikilmesi', 'Malazgirt Savaşı'], 'MÖ 209, 552, 8. yüzyıl ve 1071.'],
+    [T, 'Bu olayları en eskiden en yeniye sırala.', ['Malazgirt Savaşı', 'Osmanlı\'nın kuruluşu', 'İstanbul\'un fethi', 'Cumhuriyet\'in ilanı'], '1071, Osmanlı Beyliği’nin ortaya çıktığı dönem, 1453 ve 1923.'],
+    [T, 'İki yazıt ve iki tarihî olayı eskiden yeniye sırala.', ['Kül Tigin yazıtı', 'Bilge Kağan yazıtı', 'Malazgirt Muharebesi', 'İstanbul’un fethi'], '732, 735, 1071 ve 1453.'],
     [T, 'Bu belgeleri ve antlaşmaları sırala.', ['Amasya Genelgesi', 'Mudanya Ateşkesi', 'Lozan Antlaşması', 'Nutuk\'un okunması'], '1919, 1922, 1923 ve 1927.'],
   ];
 
@@ -98,10 +98,10 @@
     zor:   { ad: 'Zor',   dy: 2, sira: 4, sure: 15, sureSira: 25, aralik: 2, joker: 1 },
   };
   // Kolay seviyede yalnızca iyi bilinen konular sorulur (sorunun içinde geçen parça)
-  const KOLAY = ['Demir dağı', 'Nevruz', 'Bozkurt genellikle', 'kaç oğlu', 'yüce tanrı', 'İstanbul hangi yılda', 'Samsun\'a hangi tarihte',
-    'Meclisi hangi tarihte', 'Cumhuriyet hangi tarihte', '⛰️🔥⚒️', '🏹🌟', '🚢🌙💣', '🚢🌅', 'bir boğayı', 'hangi şehirde', '23 Nisan hangi',
-    'fetheden padişah', 'neyle kapatılmıştı', 'Seyit', 'ağır bir top', 'mayın döken', 'Deniz Zaferi hangi',
-    'demir dağı eriterek', 'üç oğlu', 'savaş uçağı', 'İstanbul 1071', 'Cumhuriyet, TBMM', 'Manas Destanı bir'];
+  const KOLAY = ['Demir dağı', 'Nevruz', 'Bozkurt hikâyemizde', 'kaç oğlu', 'yüce tanrı', 'İstanbul hangi yılda', 'Samsun\'a hangi tarihte',
+    'Meclisi hangi tarihte', 'Cumhuriyet hangi tarihte', '⛰️🔥⚒️', '🏹🌟', 'Manas üçlemesinde', '🚢🌅', 'bir boğayı', 'hangi şehirde', '23 Nisan hangi',
+    'fetheden padişah', 'neyle kapatılmıştı', 'Önce hangi olay', '1513 tarihli dünya', 'Deniz Zaferi hangi',
+    'demir dağı eriterek', 'üç oğlu', 'haritasının tamamı', 'İstanbul 1071', 'Cumhuriyet, TBMM', 'Manas Destanı bir'];
   const kolayMi = (q) => KOLAY.some((k) => q[1].includes(k));
   const seviyeSec = (ad) => SEVIYELER[ad] || SEVIYELER.orta;
 

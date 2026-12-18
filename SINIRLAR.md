@@ -1,0 +1,3 @@
+## İl sınırları
+
+[geoBoundaries gbOpen TUR ADM1](https://github.com/wmgeolab/geoBoundaries/tree/main/releaseData/gbOpen/TUR/ADM1) · TUR-ADM1-25984515 · 2021 · © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright). Kaynak paketinin belirttiği [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) lisansı ile sunulur. OpenStreetMap veri tabanı [ODbL](https://opendatacommons.org/licenses/odbl/1-0/) kapsamındadır. Harita verileri ortak kenarlar korunarak sadeleştirildi ve SVG yollarına dönüştürüldü. Çok küçük adalar çıkarıldı. Çizimler eğitim amaçlıdır ve resmî sınır tespitinde kullanılmamalıdır. Natural Earth çevre ülkeler katmanı kamu malıdır.
